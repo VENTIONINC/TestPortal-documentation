@@ -21,6 +21,7 @@ const sidebars: SidebarsConfig = {
       'guides/test-executions',
       'guides/test-results',
       'guides/issues',
+      'guides/ai-assisted-workflows',
       'guides/test-scenarios',
       'guides/scenario-organization',
       'guides/scenario-automation-evidence',
