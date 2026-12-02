@@ -1,0 +1,57 @@
+CONTRIBUTING.md
+  s_d2d89528e7350f::t_a76a1d717f6053 9,17,26,54
+README.md
+  s_d2d89528e7350f::t_1bad53d0ae5d92 30,36,38
+docs/guides/index.md
+  s_d2d89528e7350f::t_de080d3a32cfd8 3,20-23,34-38
+docs/guides/issues.md
+  s_d2d89528e7350f::t_d1de9311d0e190 41-42
+docs/guides/manual-run-history.md
+  s_d2d89528e7350f::t_734924c004b362 1-26
+docs/guides/manual-test-runs.md
+  s_d2d89528e7350f::t_49bce73a9cc1e1 1-42
+docs/guides/scenario-automation-evidence.md
+  s_d2d89528e7350f::t_9c883db2fd41a0 1-35
+docs/guides/scenario-organization.md
+  s_d2d89528e7350f::t_99983a756770aa 1-32
+docs/guides/test-results.md
+  s_d2d89528e7350f::t_1da16d84026c3f 27-28
+docs/guides/test-scenarios.md
+  s_d2d89528e7350f::t_57ac6598f6e24d 1-52
+docs/mcp/getting-started.md
+  s_d2d89528e7350f::t_0af65812dc40eb 14,17-19,35-38,63,81
+docs/mcp/index.md
+  s_d2d89528e7350f::t_088d5553444ce2 16-17,22,24,30-31
+docs/mcp/manual-test-runs.md
+  s_d2d89528e7350f::t_c5b5302d38bd6b 1-191
+docs/mcp/prompts.md
+  s_d2d89528e7350f::t_a64c2fe4bed369 1-50
+docs/mcp/test-scenarios.md
+  s_d2d89528e7350f::t_45ae47d31b999b 1-312
+docs/mcp/tools.md
+  s_d2d89528e7350f::t_d33fc6d30c427f 10,14-23,30-54,60,62-68,77,79-85,96-101,103,109,111-117,124,135,138-143
+public-content.json
+  s_d2d89528e7350f::t_136b4ab95e4f08 7,12,17,22,27,32,37,42,47,52,57,62,67,72,77,82,102,107,112,117,122,127,132-137,142,147-182
+scripts/tests/pipeline.test.mjs
+  s_d2d89528e7350f::t_a5576e5083dfa3 26-28,32-41
+scripts/validate-docs.mjs
+  s_d2d89528e7350f::t_ae7e97ec9f5ee8 19
+sidebars.ts
+  s_d2d89528e7350f::t_eeb4715a2385d9 25-29,49-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8bd5a3bb06d32cfe87bfe35a3d05a401ef66af4c",
+  "prompts": {},
+  "sessions": {
+    "s_d2d89528e7350f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2369a-c1f7-7b60-bc65-8ba5701ea431",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
