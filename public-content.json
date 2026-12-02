@@ -117,6 +117,11 @@
       "review": "approved"
     },
     {
+      "path": "docs/mcp/prompts.md",
+      "slug": "/mcp/prompts",
+      "review": "approved"
+    },
+    {
       "path": "docs/mcp/tools.md",
       "slug": "/mcp/tools",
       "review": "approved"
@@ -124,6 +129,41 @@
     {
       "path": "docs/troubleshooting.md",
       "slug": "/troubleshooting",
+      "review": "approved"
+    },
+    {
+      "path": "docs/guides/test-scenarios.md",
+      "slug": "/guides/test-scenarios",
+      "review": "approved"
+    },
+    {
+      "path": "docs/guides/scenario-organization.md",
+      "slug": "/guides/scenario-organization",
+      "review": "approved"
+    },
+    {
+      "path": "docs/guides/scenario-automation-evidence.md",
+      "slug": "/guides/scenario-automation-evidence",
+      "review": "approved"
+    },
+    {
+      "path": "docs/guides/manual-test-runs.md",
+      "slug": "/guides/manual-test-runs",
+      "review": "approved"
+    },
+    {
+      "path": "docs/guides/manual-run-history.md",
+      "slug": "/guides/manual-run-history",
+      "review": "approved"
+    },
+    {
+      "path": "docs/mcp/test-scenarios.md",
+      "slug": "/mcp/test-scenarios",
+      "review": "approved"
+    },
+    {
+      "path": "docs/mcp/manual-test-runs.md",
+      "slug": "/mcp/manual-test-runs",
       "review": "approved"
     }
   ],
