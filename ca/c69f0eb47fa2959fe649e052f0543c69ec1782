@@ -1,0 +1,51 @@
+CONTRIBUTING.md
+  s_96c0ba347c7731::t_e41cde7c2dca9f 54
+docs/guides/index.md
+  s_96c0ba347c7731::t_1bf567ab5197cd 3,20-23,33-37
+docs/guides/issues.md
+  s_96c0ba347c7731::t_710a3abe5e07d6 39-40
+docs/guides/manual-run-history.md
+  s_96c0ba347c7731::t_253736bb0094c4 1-26
+docs/guides/manual-test-runs.md
+  s_96c0ba347c7731::t_3c69ee0830812b 1-42
+docs/guides/scenario-automation-evidence.md
+  s_96c0ba347c7731::t_37bd36ae9e7b78 1-35
+docs/guides/scenario-organization.md
+  s_96c0ba347c7731::t_83b5763071d7b6 1-32
+docs/guides/test-results.md
+  s_96c0ba347c7731::t_4ec6b2bd827939 27-28
+docs/guides/test-scenarios.md
+  s_96c0ba347c7731::t_6a040679da4750 1-52
+docs/mcp/getting-started.md
+  s_96c0ba347c7731::t_c7d6dfd8cc8eff 14,17-19,35-38,63,81
+docs/mcp/index.md
+  s_96c0ba347c7731::t_9ccc381970292c 16-17,22,24,30-31
+docs/mcp/manual-test-runs.md
+  s_96c0ba347c7731::t_3f3e2997d10b50 1-191
+docs/mcp/prompts.md
+  s_96c0ba347c7731::t_fa8ce07b400f1e 1-50
+docs/mcp/test-scenarios.md
+  s_96c0ba347c7731::t_386de162244ec7 1-312
+docs/mcp/tools.md
+  s_96c0ba347c7731::t_b1687f7b72dfcd 10,14-23,30-54,60,62-68,77,79-85,96-101,103,109,111-117,124,135,138-143
+public-content.json
+  s_96c0ba347c7731::t_9409a0fd1068e7 119-123,133-167
+sidebars.ts
+  s_96c0ba347c7731::t_1ce319d38f5376 24-28,48-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cac69f0eb47fa2959fe649e052f0543c69ec1782",
+  "prompts": {},
+  "sessions": {
+    "s_96c0ba347c7731": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2366b-aff5-76b0-afef-d6bec6c3f721",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
