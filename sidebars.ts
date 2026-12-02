@@ -22,6 +22,11 @@ const sidebars: SidebarsConfig = {
       'guides/test-results',
       'guides/issues',
       'guides/ai-assisted-workflows',
+      'guides/test-scenarios',
+      'guides/scenario-organization',
+      'guides/scenario-automation-evidence',
+      'guides/manual-test-runs',
+      'guides/manual-run-history',
     ]),
     category('Integrations', 'integrations/index', [
       'integrations/playwright',
@@ -41,6 +46,9 @@ const sidebars: SidebarsConfig = {
     category('MCP', 'mcp/index', [
       'mcp/getting-started',
       'mcp/tools',
+      'mcp/prompts',
+      'mcp/test-scenarios',
+      'mcp/manual-test-runs',
     ]),
     'troubleshooting',
   ],
