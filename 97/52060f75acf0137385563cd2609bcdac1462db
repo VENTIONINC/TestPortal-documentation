@@ -1,0 +1,69 @@
+docs/api/index.md
+  s_58d2c340f711e7::t_57d52a22c3de94 2,8
+docs/api/report-upload.md
+  s_58d2c340f711e7::t_4781cd81f9f619 27
+docs/cli/index.md
+  s_58d2c340f711e7::t_06130c088223af 14
+docs/getting-started/index.md
+  s_58d2c340f711e7::t_754d385ff2a04d 3,12,14,16-18,20,22,24
+docs/guides/index.md
+  s_58d2c340f711e7::t_da8bdef16dc018 10,12,14,16,18,20,22,24,26,28,30,32-35
+docs/guides/scenario-automation-evidence.md
+  s_58d2c340f711e7::t_69e87edebbd64c 23,35
+docs/guides/test-scenarios.md
+  s_58d2c340f711e7::t_5f8d904da95a1a 52
+docs/integrations/ctrf.md
+  s_58d2c340f711e7::t_562f5e3e58c479 2-4,7,9,11,13,15-32,34,36
+docs/integrations/cypress.md
+  s_58d2c340f711e7::t_b724bb2800afd7 87-88
+docs/integrations/github-actions.md
+  s_58d2c340f711e7::t_a0286a65e4a8dd 2,8
+docs/integrations/index.md
+  s_58d2c340f711e7::t_795603806be3e5 22,27-30
+docs/integrations/jest.md
+  s_58d2c340f711e7::t_75f54e7dd27d2c 68-69
+docs/intro.md
+  s_58d2c340f711e7::t_11a5869469529c 3,10,12,14,16,18-20,22,24-26,28
+docs/mcp/index.md
+  s_58d2c340f711e7::t_de7c822ad6cf69 29-32
+docs/mcp/manual-test-runs.md
+  s_58d2c340f711e7::t_67f16cc6de5b15 14,16,37,39,191
+docs/mcp/prompts.md
+  s_58d2c340f711e7::t_7bb4f666fddb68 2,8
+docs/mcp/test-scenarios.md
+  s_58d2c340f711e7::t_8dcea884a8bdfd 2,8,16,18,251,275,312
+docs/mcp/tools.md
+  s_58d2c340f711e7::t_8b11e7b4f83556 2,8,24,28,90,94,139,141,143
+docusaurus.config.ts
+  s_58d2c340f711e7::t_bfedb1d17e7f70 9,42
+public-content.json
+  s_58d2c340f711e7::t_928d0092d08239 178-182,191-196
+scripts/llms-plugin.mjs
+  s_58d2c340f711e7::t_08ecc6c90ffc89 21-37
+scripts/llms.mjs
+  s_58d2c340f711e7::t_5d2557b0bc85de 30-34,78,101-102,114-121
+scripts/smoke-pages.mjs
+  s_58d2c340f711e7::t_95513acee4613a 21,26,77-85
+scripts/validate-artifacts.mjs
+  s_58d2c340f711e7::t_0759f9d5448535 14-17,29-36
+sidebars.ts
+  s_58d2c340f711e7::t_b879f5710b7400 3-7,24-36,39-43,45,52,61
+src/pages/index.tsx
+  s_58d2c340f711e7::t_63d526e078e388 6,8,11,17,21-22,25-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9752060f75acf0137385563cd2609bcdac1462db",
+  "prompts": {},
+  "sessions": {
+    "s_58d2c340f711e7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23895-da66-73a2-96cf-646587164aae",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
