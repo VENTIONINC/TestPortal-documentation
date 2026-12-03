@@ -4,7 +4,7 @@ import Link from '@docusaurus/Link';
 
 const sections = [
   ['What is Test Portal?', 'Learn how scenarios, automated tests, and issues fit together.', '/docs/intro'],
-  ['Getting Started', 'Identify the instance, project, and credentials you need.', '/docs/getting-started'],
+  ['Getting Started', 'Join an existing instance or set up your own.', '/docs/getting-started'],
   ['User Guides', 'Review automated results and manage manual test scenarios.', '/docs/guides'],
   ['Integrations', 'Choose a report format for your testing framework.', '/docs/integrations'],
   ['CLI', 'Convert framework reports and submit them to Test Portal.', '/docs/cli'],
@@ -14,15 +14,16 @@ const sections = [
 
 export default function Home(): ReactNode {
   return (
-    <Layout title="Test management and automated test reporting" description="Manage test scenarios, record manual runs, and investigate automated test results with Test Portal by Vention.">
+    <Layout title="Test Portal by Vention | Test management and reporting" description="Test Portal by Vention is an open-source platform for test management and automated test reporting. Track quality trends and investigate failures in your own environment.">
       <header className="hero portal-hero">
         <div className="container">
-          <p className="portal-eyebrow">Test Portal documentation</p>
-          <h1>Test management and automated test reporting</h1>
-          <p className="hero__subtitle">Test Portal by Vention connects manual test scenarios with results from your automated tests.</p>
+          <p className="portal-eyebrow">Documentation</p>
+          <h1>Test Portal by Vention</h1>
+          <p className="hero__subtitle">Manage manual test scenarios, track trends in automated test results, and investigate recurring failures.</p>
+          <p>Free to self-host and open source under Apache 2.0. <Link href="https://github.com/VENTIONINC/TestPortal-client#testportal-ecosystem">Explore the project on GitHub</Link>.</p>
           <div className="portal-actions">
-            <Link className="button button--primary button--lg" to="/docs/getting-started/first-report">Upload your first report</Link>
-            <Link className="button button--secondary button--lg" to="/docs/guides/test-results">Inspect test results</Link>
+            <Link className="button button--primary button--lg" to="/docs/getting-started">Get started</Link>
+            <Link className="button button--secondary button--lg" to="/docs/guides/dashboard">Explore the Dashboard</Link>
             <Link className="button button--secondary button--lg" to="/docs/guides/manual-test-runs">Run a Test Scenario manually</Link>
           </div>
         </div>

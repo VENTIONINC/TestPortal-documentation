@@ -1,23 +1,24 @@
 ---
-title: What is Test Portal?
-description: Manage test scenarios, record manual runs, and investigate automated test results with Test Portal by Vention.
+title: Test Portal by Vention for test management and reporting
+sidebar_label: What is Test Portal?
+description: Test Portal by Vention is an open-source platform for test management and automated test reporting. Connect expected behavior with test results and investigate failures.
 slug: /intro
 sidebar_position: 1
 ---
 
-# What is Test Portal?
+# What is Test Portal by Vention?
 
-Test Portal by Vention is an open-source platform for test management and automated test reporting. QA teams use it to document expected behavior, record what happened during manual testing, and investigate results from local and CI runs.
+This open-source platform combines test management and automated test reporting. QA teams can review manual test runs alongside results from local and CI automation in the same project. You can see which tests failed, whether the same issue has appeared before, and how outcomes have changed since the last release. The platform is free to self-host under Apache 2.0. [Explore the public repositories](https://github.com/VENTIONINC/TestPortal-client#testportal-ecosystem).
 
 ## Core concepts
 
-A **Test Scenario** records steps and expected outcomes. For example, a tester can write a checkout scenario and run it manually. The manual run saves a snapshot of the steps and the tester's observations, so the team can review what was tested even after the scenario changes.
+Suppose checkout should show an order confirmation after payment. A tester records the steps and expected outcome in a **Test Scenario**. Running it manually saves a snapshot of those steps and the tester's observations.
 
-A **Spec** identifies an automated test. Each **Execution** groups the **Results** from one run. Link the checkout scenario to its automated Specs to see their Results and associated **Issues** from the scenario. An Issue tracks a failure or cause across results. An **Assumption** proposes a link between an error and an Issue for review. [Explore scenario automation evidence](guides/scenario-automation-evidence.md).
+An automated checkout test has its own **Spec**. Link the scenario to that Spec to see its **Results** and any associated **Issues** alongside the expected behavior. [Link a scenario to an automated test](guides/scenario-automation-evidence.md#link-or-unlink-a-scenario).
 
 ## How reports reach Test Portal {/*#how-the-parts-fit-together*/}
 
-Your framework produces a source report. The integration CLI converts supported reports to CTRF, and the [Report Upload API](api/index.md) accepts them for a project. Open **Results** in that project to inspect the execution and its tests.
+Your framework produces a source report. The integration CLI converts supported reports to CTRF, and the [Report Upload API](api/index.md) accepts them for a project. Each **Execution** groups the test results from one run. Open **Results** to inspect a test, or use the [Dashboard](guides/dashboard.md) to compare outcomes over time.
 
 ## Choose a workflow
 

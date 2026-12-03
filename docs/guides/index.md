@@ -11,6 +11,8 @@ Sign in and select the project whose scenarios or results you want to work with.
 
 ## Test reporting & analysis
 
+[Review project quality on the Dashboard](dashboard.md) to spot changes in pass rate, investigate a rise in failures, or share a PDF report.
+
 ### Executions and results
 
 [Inspect test results](test-results.md) to filter by day and find an individual test. [Inspect test executions](test-executions.md) to see which results belong to a run.

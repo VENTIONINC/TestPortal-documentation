@@ -22,6 +22,7 @@ const sidebars: SidebarsConfig = {
     ]),
     category('User Guides', 'guides/index', [
       group('Test reporting & analysis', [
+        'guides/dashboard',
         'guides/test-results',
         'guides/test-executions',
         'guides/issues',
