@@ -1,0 +1,29 @@
+docs/getting-started/index.md
+  s_d057a446da3aad::t_8ddd3208f688ea 3,10,14,16-22
+docs/guides/dashboard.md
+  s_d057a446da3aad::t_2a1bb35618ac86 1-30
+docs/guides/index.md
+  s_d057a446da3aad::t_8cf58946bb397d 14-15
+docs/intro.md
+  s_d057a446da3aad::t_ab34a26bf4f4d8 2-4,9,11,15,17,21
+sidebars.ts
+  s_d057a446da3aad::t_c76b9e6778aa6e 25
+src/pages/index.tsx
+  s_d057a446da3aad::t_7c145f35813f3e 7,17,20-23,25-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3a2a38a47bd8703a03edcef3cb6470a8c315905c",
+  "prompts": {},
+  "sessions": {
+    "s_d057a446da3aad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ba8-6c06-73b2-a36e-0b51bff121af",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
