@@ -24,28 +24,7 @@ Use **multipart/form-data**, with one JSON file in field **`report`**. The file 
 
 ## Minimal CTRF example
 
-Save as `report.ctrf.json`. This is synthetic sample data, with one passed test and timestamps in epoch milliseconds:
-
-```json
-{
-  "reportFormat": "CTRF",
-  "specVersion": "0.0.0",
-  "results": {
-    "tool": {"name": "example"},
-    "summary": {
-      "tests": 1, "passed": 1, "failed": 0,
-      "pending": 0, "skipped": 0, "other": 0,
-      "start": 1792490400000, "stop": 1792490400012
-    },
-    "tests": [{
-      "name": "sample check", "status": "passed", "duration": 12,
-      "filePath": "example.spec.ts", "suite": ["Sample suite"]
-    }]
-  }
-}
-```
-
-For normal runs, use a [framework guide](../integrations/index.md) to generate and inspect CTRF instead of inventing a payload. In particular, test names/files and summary timestamps affect where results appear in the UI.
+Use the [one-test CTRF example](../integrations/ctrf.md#read-a-converted-report) to prepare `report.ctrf.json`, or convert a [framework report](../integrations/index.md).
 
 ## Submit and assert acceptance
 

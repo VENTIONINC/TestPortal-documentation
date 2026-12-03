@@ -1,31 +1,24 @@
 ---
 title: Getting Started
-description: Prepare instance access, project selection, and upload credentials.
+description: Choose how to review results, run a scenario manually, or publish a sample or framework report.
 slug: /getting-started
 sidebar_position: 1
 ---
 
 # Getting Started
 
-Before submitting your first report, identify the Test Portal instance your team uses and the project that should receive your test results.
-
 ## Prepare access
 
-1. Obtain your instance URL and sign-in instructions from its administrator.
-2. Sign in and select the project you want to work with.
-3. Obtain an upload API key for that project if you plan to submit reports through the CLI.
-4. Choose a supported source report format for your test framework.
-
-Login behavior depends on the instance configuration. A web login token, an upload API key, and an MCP token serve different purposes; use the credential required by the interface you are connecting to.
-
-## Choose an integration
-
-Read the [integration overview](../integrations/index.md) to identify the report format, then review the [CLI overview](../cli/index.md) or [API overview](../api/index.md).
+Ask your instance administrator for the UI address and sign-in instructions. Sign in and select the project you want to work with.
 
 ## Guides
 
-- [Quickstart](quickstart.md)
-- [Get access and credentials](authentication.md)
-- [Upload your first report](first-report.md)
+- **Review existing data.** [Inspect test results](../guides/test-results.md) in the selected project, then open a failure to investigate it.
+- **Test manually.** [Create a Test Scenario](../guides/test-scenarios.md) or [run an existing scenario](../guides/manual-test-runs.md) and record your observations.
+- **Try the upload path.** [Upload your first report](first-report.md) walks through a complete one-test sample, checks the server response, and finds the test in the UI.
 
-See [troubleshooting](../troubleshooting.md) for symptoms and resolutions.
+## Choose an integration
+
+To publish your own results, get the backend address and a [project upload key](authentication.md). [Install the CLI](../cli/installation.md) and follow the guide for [Playwright](../integrations/playwright.md), [Jest](../integrations/jest.md), or [Cypress](../integrations/cypress.md) to generate and convert the source report. If you already have CTRF, [submit it with REST](../api/report-upload.md).
+
+Check for HTTP 201, `success: true`, an `executionId`, and the expected `specsProcessed` count. In **Results**, select the destination project and the report date. To repeat the upload in CI, [publish reports with GitHub Actions](../integrations/github-actions.md).

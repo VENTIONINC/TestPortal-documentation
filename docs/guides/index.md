@@ -7,34 +7,29 @@ sidebar_position: 1
 
 # User Guides
 
-Sign in to your Test Portal instance and select a project before exploring its test data.
+Sign in and select the project whose scenarios or results you want to work with.
 
-## Executions and results
+## Test reporting & analysis
 
-An execution groups a test run. Results describe individual tests within that run, including their status and available failure details. Start from the results view to inspect the data received from uploaded reports.
+### Executions and results
 
-## Issues
+[Inspect test results](test-results.md) to filter by day and find an individual test. [Inspect test executions](test-executions.md) to see which results belong to a run.
 
-Issues represent problems investigated across test failures. Linked failure information helps you relate a result to an existing issue.
+### Issues
 
-## Test Management System
+[Investigate and manage issues](issues.md) to associate a failure with a known cause or record a new issue. Use [AI-assisted workflows](ai-assisted-workflows.md) to draft issue details, polish issue text, or export a dashboard PDF with AI Insights when available.
 
-Create structured Test Scenarios, organize them with folders and suites, connect them to automated evidence, and run them manually. Manual run history preserves the saved snapshot even when a scenario is later edited.
+### Before investigating missing results
 
-## Before investigating missing results
+If the CLI finished but the import is uncertain, [verify upload acceptance](../troubleshooting.md#upload-appears-successful-but-was-rejected). If the server accepted the report, [check the project, date, and filters](../troubleshooting.md#results-do-not-appear).
 
-Confirm that the upload targeted the same instance and project you are viewing. Check the upload response as well as the test command output. See the [API overview](../api/index.md) for the upload interfaces.
+## Test Management {/*#test-management-system*/}
 
-## Guides
+[Create and edit Test Scenarios](test-scenarios.md) to describe steps and expected outcomes, then [organize them into folders and suites](scenario-organization.md).
 
-- [Inspect executions](test-executions.md)
-- [Inspect results](test-results.md)
-- [Investigate issues](issues.md)
-- [AI-assisted workflows](ai-assisted-workflows.md)
-- [Create and edit Test Scenarios](test-scenarios.md)
-- [Organize Test Scenarios](scenario-organization.md)
-- [Review scenario automation evidence](scenario-automation-evidence.md)
-- [Run a Test Scenario manually](manual-test-runs.md)
-- [Review manual run history](manual-run-history.md)
+### Guides
 
-See [troubleshooting](../troubleshooting.md) for symptoms and resolutions.
+- [Run a Test Scenario manually](manual-test-runs.md) and record observations.
+- [Review manual run history](manual-run-history.md) to inspect a saved run or start a retest.
+- [Review scenario automation evidence](scenario-automation-evidence.md) to inspect results and issues for linked Specs.
+- [Use the Prompts gallery](../mcp/prompts.md#use-the-prompts-gallery) to prepare scenario or retest instructions for an AI client.

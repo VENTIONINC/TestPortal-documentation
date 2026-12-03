@@ -65,6 +65,8 @@ Inspect `results.tests.length` and the source count before accepting the result.
 
 In the same project and report date in **Results**, find the file/spec and assertion names. Passed/failed assertions retain their statuses; Jest `pending` becomes skipped and `todo` becomes pending in CTRF. Entirely skipped files are omitted by this converter, so the normalization check deliberately stops on a count mismatch. Retries are not reconstructed as multiple attempts by this provider.
 
+To publish the converted report from CI, see [Publish reports with GitHub Actions](github-actions.md).
+
 ## Troubleshooting
 
 An error involving `split`/an undefined path commonly indicates missing normalization. `Invalid jest format in file` means required JSON counts or `testResults` are absent. A count mismatch requires reviewing skipped files or report-producer differences; do not ignore it or claim full import. See [troubleshooting](../troubleshooting.md).

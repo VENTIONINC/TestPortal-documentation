@@ -1,27 +1,28 @@
 ---
 title: What is Test Portal?
-description: Bring test reports together and investigate executions, results and issues.
+description: Manage test scenarios, record manual runs, and investigate automated test results with Test Portal by Vention.
 slug: /intro
 sidebar_position: 1
 ---
 
 # What is Test Portal?
 
-Test Portal brings test-run data into one place so teams can inspect outcomes, investigate failures and associate recurring errors with issues. Use it to review local or CI runs, compare reported outcomes, and give people or compatible MCP clients a shared view of test data.
+Test Portal by Vention is an open-source platform for test management and automated test reporting. QA teams use it to document expected behavior, record what happened during manual testing, and investigate results from local and CI runs.
 
-## How the parts fit together
+## Core concepts
 
-- Your test framework generates a source report.
-- The integration CLI converts a supported report into CTRF and can submit it to an existing instance.
-- The backend accepts report uploads through authenticated REST endpoints and exposes the selected MCP interface.
-- The web application displays project-scoped results, execution context and issue investigations.
+A **Test Scenario** records steps and expected outcomes. For example, a tester can write a checkout scenario and run it manually. The manual run saves a snapshot of the steps and the tester's observations, so the team can review what was tested even after the scenario changes.
 
-An execution represents a run; a spec identifies a test; a result records an outcome in a run. An issue describes a failure/cause, and an assumption proposes an association between an issue and a result error. Review and issue category are separate from pass/fail status.
+A **Spec** identifies an automated test. Each **Execution** groups the **Results** from one run. Link the checkout scenario to its automated Specs to see their Results and associated **Issues** from the scenario. An Issue tracks a failure or cause across results. An **Assumption** proposes a link between an error and an Issue for review. [Explore scenario automation evidence](guides/scenario-automation-evidence.md).
+
+## How reports reach Test Portal {/*#how-the-parts-fit-together*/}
+
+Your framework produces a source report. The integration CLI converts supported reports to CTRF, and the [Report Upload API](api/index.md) accepts them for a project. Open **Results** in that project to inspect the execution and its tests.
 
 ## Choose a workflow
 
-Start with [your first report](getting-started/first-report.md) if you have an accessible instance, account and project. The [quickstart](getting-started/quickstart.md) connects credentials, installation, conversion, upload and UI verification.
+- [Inspect test results](guides/test-results.md) to review an existing run or investigate a failure.
+- [Run a Test Scenario manually](guides/manual-test-runs.md) to record observations step by step.
+- [Upload your first report](getting-started/first-report.md) with a one-test sample, or [choose a framework](integrations/index.md) for your own tests.
 
-Use [framework integrations](integrations/index.md) for Playwright, Jest or Cypress. Automate reporting with [GitHub Actions](integrations/github-actions.md), or submit existing CTRF using the [REST upload interface](api/report-upload.md). Connect an assistant with [MCP](mcp/getting-started.md) to query data and perform deliberate issue/review operations.
-
-The detailed [CLI reference](cli/commands.md) explains format boundaries and exit behavior. [User guides](guides/index.md) help you inspect imported results and investigate issues. Availability of analysis and sign-in features depends on your instance's configuration and deployed version.
+When enabled on your instance, [AI-assisted workflows](guides/ai-assisted-workflows.md) can draft issue details for review, polish issue text, and include AI Insights in a dashboard PDF. You can also [connect a compatible MCP client](mcp/getting-started.md) to query project data and work with scenarios.

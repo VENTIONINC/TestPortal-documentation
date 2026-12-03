@@ -72,11 +72,6 @@
       "review": "approved"
     },
     {
-      "path": "docs/getting-started/quickstart.md",
-      "slug": "/getting-started/quickstart",
-      "review": "approved"
-    },
-    {
       "path": "docs/guides/issues.md",
       "slug": "/guides/issues",
       "review": "approved"
@@ -180,6 +175,11 @@
       "path": "docs/mcp/manual-test-runs.md",
       "slug": "/mcp/manual-test-runs",
       "review": "approved"
+    },
+    {
+      "path": "docs/integrations/ctrf.md",
+      "slug": "/integrations/ctrf",
+      "review": "approved"
     }
   ],
   "siteFiles": [
@@ -188,5 +188,11 @@
     "src/components/.gitkeep",
     "static/.nojekyll",
     "static/img/.gitkeep"
+  ],
+  "redirects": [
+    {
+      "from": "/docs/getting-started/quickstart",
+      "to": "/docs/getting-started"
+    }
   ]
 }

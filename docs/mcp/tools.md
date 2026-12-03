@@ -1,11 +1,11 @@
 ---
-title: MCP tool reference
+title: MCP tools and action discovery
 description: Use the selected registered Test Portal tools and understand inputs and side effects.
 slug: /mcp/tools
 sidebar_position: 3
 ---
 
-# MCP tool reference
+# MCP tools and action discovery
 
 The current authenticated integration exposes two public tools: `testportal-find-action` discovers contracts and `testportal-execute-action` invokes one action. The tables below list canonical action IDs, not public tool names. Confirm the live `tools/list` result after [connecting](getting-started.md); source support does not establish the deployed version.
 
@@ -21,11 +21,11 @@ This is an immediate breaking change: direct calls to former prefixed and unpref
 
 Action arguments, service responses, authentication, project scoping, prompt identifiers and the endpoint remain unchanged. Discovery is marked read-only. The executor is conservatively marked potentially destructive and non-idempotent; individual action effects are metadata, not native per-action MCP annotations. Client approval behavior varies and should be checked with your client.
 
-## Read tools
+## Read actions {/*#read-tools*/}
 
 All listed inputs are required unless marked optional.
 
-| Tool | Inputs | Expected result |
+| Action ID | Inputs | Expected result |
 | --- | --- | --- |
 | `testportal-check-status` | `{}` | Status `ok`, timestamp and service name; not a database health probe |
 | `testportal-current-time` | `{}` | UTC ISO date and timestamp |
@@ -87,11 +87,11 @@ For issues, note the different pagination types:
 }
 ```
 
-## Tools that change data
+## Actions that change data {/*#tools-that-change-data*/}
 
 Run these only for intended changes in a project you are authorized to manage. Automated review can depend on instance analysis configuration. An **assumption** is a proposed association between an issue and a result error; confirming an association is distinct from the test's pass/fail status.
 
-| Tool | Required inputs | Optional inputs | Effect/result |
+| Action ID | Required inputs | Optional inputs | Effect/result |
 | --- | --- | --- | --- |
 | `testportal-create-issue` | `name`, `category`, `projectId` | `description`, `portal`, `service`, `ticket` | Creates and returns an issue; same category values as above |
 | `testportal-create-assumption` | `issueId`, `resultErrorId` | `madeBy`, `isConfirmed`, `description`, `hypothesis`, `evidence` | Creates and returns an issue/error association |
@@ -136,8 +136,8 @@ Unknown action IDs and invalid action arguments produce `isError: true` with a J
 
 Mock tools and unregistered exports are excluded. If a name is absent from live discovery, check the deployed version with the maintainer instead of guessing a replacement endpoint. Use [UI guides](../guides/issues.md) to inspect resulting issue associations.
 
-For the nine project-scoped Test Scenario tools, see the dedicated [Test Scenario MCP reference](test-scenarios.md). Its source baseline does not guarantee that every instance has deployed those tools; check live discovery first.
+For project-scoped scenario operations, see [Test Scenario actions](test-scenarios.md). Check live discovery for the actions available on your instance.
 
-For the nine manual execution and history tools, see [Manual test runs over MCP](manual-test-runs.md). They record client-observed outcomes and require explicit completion; check live discovery before relying on deployed availability.
+For manual execution and history actions, see [Manual test runs over MCP](manual-test-runs.md). They record client-observed outcomes and require explicit completion; check live discovery before relying on deployed availability.
 
-The four shared environment-profile tools and a profile-to-run example are documented in [Manual test runs over MCP](manual-test-runs.md#manage-environment-profiles). Check live discovery for their availability.
+The four shared environment-profile actions and a profile-to-run example are documented in [Manual test runs over MCP](manual-test-runs.md#manage-environment-profiles). Check live discovery for their availability.

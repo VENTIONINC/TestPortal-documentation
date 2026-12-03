@@ -49,4 +49,4 @@ An empty catalog means the selected project has no scenarios. **No scenarios mat
 - [Organize scenarios](scenario-organization.md)
 - [Connect scenarios to automated evidence](scenario-automation-evidence.md)
 - [Run a scenario manually](manual-test-runs.md)
-- [Scenario MCP tools](../mcp/test-scenarios.md)
+- [Scenario actions](../mcp/test-scenarios.md)

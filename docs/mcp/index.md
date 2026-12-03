@@ -26,8 +26,9 @@ Deployed versions can differ. Use live discovery to determine what your instance
 ## Guides
 
 - [Connect a client](getting-started.md)
-- [Tool reference](tools.md)
-- [Test Scenario tools](test-scenarios.md)
-- [Manual test runs](manual-test-runs.md)
+- [MCP tools and action discovery](tools.md)
+- [Test Scenario actions](test-scenarios.md)
+- [Manual test runs over MCP](manual-test-runs.md)
+- [TMS Workflow Assistant prompt](prompts.md)
 
 See [troubleshooting](../troubleshooting.md) for symptoms and resolutions.

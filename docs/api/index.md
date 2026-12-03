@@ -1,11 +1,11 @@
 ---
-title: API
+title: Report Upload API
 description: Understand the public report-upload interfaces and their credentials.
 slug: /api
 sidebar_position: 1
 ---
 
-# API
+# Report Upload API
 
 Test Portal provides report-upload routes for raw JSON reports and CTRF reports. Use the endpoint that matches the payload; these formats are not interchangeable.
 

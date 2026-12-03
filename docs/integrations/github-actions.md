@@ -1,11 +1,11 @@
 ---
-title: GitHub Actions
+title: Publish reports with GitHub Actions
 description: Retain reports and upload results after failed tests while keeping CI failures visible.
 slug: /integrations/github-actions
 sidebar_position: 5
 ---
 
-# GitHub Actions
+# Publish reports with GitHub Actions
 
 This example runs an existing Playwright test project, installs the CLI, converts locally and submits CTRF using a checked HTTP request. Upload and artifact steps can run after test failures, while the test step remains failed. Cancellation is respected.
 

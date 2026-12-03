@@ -1,11 +1,11 @@
 ---
-title: TMS workflow prompt
+title: TMS Workflow Assistant prompt
 description: Discover and use the TMS workflow assistant with an MCP client.
 slug: /mcp/prompts
 sidebar_position: 4
 ---
 
-# TMS workflow prompt
+# TMS Workflow Assistant prompt
 
 The source supports `tms-workflow-assistant`, a prompt that guides scenario authoring, organization, manual runs, retests and evidence investigation. Availability depends on the deployed instance.
 

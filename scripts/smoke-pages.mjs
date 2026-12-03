@@ -18,12 +18,12 @@ const paths = ['', ...manifest.docs.map(p => 'docs' + p.slug), 'llms.txt', 'llms
 const assets = new Set();
 const navigation = new Set();
 const responses = new Map();
-async function get(path) {
+async function get(path, redirect = 'error') {
   if (responses.has(path)) return responses.get(path);
   let failure;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const response = await fetch(new URL(path, base), {signal: AbortSignal.timeout(10000), redirect: 'error'});
+      const response = await fetch(new URL(path, base), {signal: AbortSignal.timeout(10000), redirect});
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const text = await response.text();
       if (!text.trim()) throw new Error('empty body');
@@ -73,6 +73,15 @@ for (const path of paths) {
       else assets.add(target);
     }
   }
+}
+for (const {from, to} of manifest.redirects ?? []) {
+  const legacy = from.slice(1);
+  const target = to.slice(1);
+  for (const path of [legacy, legacy + '/']) {
+    const $ = load(await get(path, 'follow'));
+    if ($('link[rel="canonical"]').attr('href') !== new URL(target, base).pathname) throw new Error('Incorrect legacy redirect: ' + path);
+  }
+  if (await get(legacy + '.md') !== await get(target + '.md')) throw new Error('Incorrect legacy Markdown: ' + from);
 }
 for (const path of [...assets, ...navigation]) await get(path);
 if (![...assets].some(p => p.endsWith('.css')) || ![...assets].some(p => p.endsWith('.js'))) throw new Error('Missing stylesheets or JavaScript');

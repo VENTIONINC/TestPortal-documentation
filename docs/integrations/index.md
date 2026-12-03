@@ -19,11 +19,14 @@ A filename ending in `.json` does not guarantee compatibility. Cypress console o
 
 The CLI converts reports to CTRF for output and upload. See the [CLI overview](../cli/index.md) and [API overview](../api/index.md) before choosing your submission method.
 
-## Guides
+## Framework reports {/*#guides*/}
 
 - [Playwright](playwright.md)
 - [Jest](jest.md)
 - [Cypress](cypress.md)
-- [GitHub Actions](github-actions.md)
+
+## Publish reports
+
+[Publish reports with GitHub Actions](github-actions.md) to upload results from CI. See [CTRF reports in Test Portal](ctrf.md) for the converted format.
 
 See [troubleshooting](../troubleshooting.md) for symptoms and resolutions.

@@ -11,9 +11,9 @@ Discover manual-run actions with `testportal-find-action` and invoke them throug
 
 All run operations require UUIDs from the intended project. Inputs reject unknown fields. Successful results are JSON in MCP text content. A service failure sets `isError: true`; invalid protocol or schema input fails before the service runs. See [Connect an MCP client](getting-started.md) for endpoint and token setup.
 
-## Tool reference
+## Action reference {/*#tool-reference*/}
 
-| Tool | Required inputs | Optional inputs and response |
+| Action ID | Required inputs | Optional inputs and response |
 | --- | --- | --- |
 | `testportal-start-manual-test-run` | `projectId` and either `scenarioIds` (1–100 unique UUIDs) or `suiteId` | Optional `title`, `environmentProperties` (name/value pairs), `browser`, `operatingSystem`, `device`, `apiEnvironment`, `build`, and `deployment`. The session user starts the run. A suite can include more than 100 scenarios. Returns the run and its scenario and step snapshots. |
 | `testportal-get-manual-test-run` | `projectId`, `runId` | Returns saved run details, including environment values, scenario results, assignees, and step evidence. Each scenario snapshot includes its original `sourceScenarioId`. |
@@ -34,9 +34,9 @@ Scenario history searches saved snapshots within the selected project. A valid s
 
 ## Manage environment profiles
 
-The four profile tools use authenticated project-shared access. All IDs are UUIDs; unknown fields are rejected. Successful calls return JSON in MCP text content; service errors set `isError: true`. List requires an existing project, returns an array ordered by `createdAt DESC, id DESC`, and is not filtered by creator. Create derives `ownerId` from the session. Create and update return the persisted profile with `id`, `projectId`, `ownerId`, `name`, `browser`, `operatingSystem`, `device`, `apiEnvironment`, `createdAt`, and `updatedAt`.
+The four profile actions use authenticated project-shared access. All IDs are UUIDs; unknown fields are rejected. Successful calls return JSON in MCP text content; service errors set `isError: true`. List requires an existing project, returns an array ordered by `createdAt DESC, id DESC`, and is not filtered by creator. Create derives `ownerId` from the session. Create and update return the persisted profile with `id`, `projectId`, `ownerId`, `name`, `browser`, `operatingSystem`, `device`, `apiEnvironment`, `createdAt`, and `updatedAt`.
 
-| Tool | Input | Result |
+| Action ID | Input | Result |
 | --- | --- | --- |
 | `testportal-list-manual-run-environment-profiles` | `projectId` | Profile array, possibly empty |
 | `testportal-create-manual-run-environment-profile` | `projectId`, `name`; optional reusable fields below | Created profile |
@@ -188,4 +188,4 @@ Retesting starts a separate run from the scenario's current saved content. It do
 
 - [Manual test run interface](../guides/manual-test-runs.md)
 - [Manual run history](../guides/manual-run-history.md)
-- [Test Scenario MCP tools](test-scenarios.md)
+- [Test Scenario actions](test-scenarios.md)

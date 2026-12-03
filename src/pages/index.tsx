@@ -3,25 +3,27 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 
 const sections = [
+  ['What is Test Portal?', 'Learn how scenarios, automated tests, and issues fit together.', '/docs/intro'],
   ['Getting Started', 'Identify the instance, project, and credentials you need.', '/docs/getting-started'],
-  ['User Guides', 'Explore executions, test results, and linked issues.', '/docs/guides'],
+  ['User Guides', 'Review automated results and manage manual test scenarios.', '/docs/guides'],
   ['Integrations', 'Choose a report format for your testing framework.', '/docs/integrations'],
   ['CLI', 'Convert framework reports and submit them to Test Portal.', '/docs/cli'],
-  ['API', 'Understand report uploads and integration credentials.', '/docs/api'],
+  ['Report Upload API', 'Understand report uploads and integration credentials.', '/docs/api'],
   ['MCP', 'Connect an MCP client to explore your test data.', '/docs/mcp'],
 ];
 
 export default function Home(): ReactNode {
   return (
-    <Layout title="Unified Test Reporting and Analytics" description="Bring test reports together, inspect results, and investigate issues with Test Portal.">
+    <Layout title="Test management and automated test reporting" description="Manage test scenarios, record manual runs, and investigate automated test results with Test Portal by Vention.">
       <header className="hero portal-hero">
         <div className="container">
           <p className="portal-eyebrow">Test Portal documentation</p>
-          <h1>Turn test reports into a clearer picture.</h1>
-          <p className="hero__subtitle">Bring test runs together. Explore results. Investigate failures.</p>
+          <h1>Test management and automated test reporting</h1>
+          <p className="hero__subtitle">Test Portal by Vention connects manual test scenarios with results from your automated tests.</p>
           <div className="portal-actions">
             <Link className="button button--primary button--lg" to="/docs/getting-started/first-report">Upload your first report</Link>
-            <Link className="button button--secondary button--lg" to="/docs/intro">Explore Test Portal</Link>
+            <Link className="button button--secondary button--lg" to="/docs/guides/test-results">Inspect test results</Link>
+            <Link className="button button--secondary button--lg" to="/docs/guides/manual-test-runs">Run a Test Scenario manually</Link>
           </div>
         </div>
       </header>

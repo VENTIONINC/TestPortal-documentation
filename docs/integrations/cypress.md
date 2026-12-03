@@ -84,6 +84,8 @@ Compare the converted `results.tests` length and names with `stats.tests` and th
 
 In **Results**, choose the key's project/date and inspect your spec files and full test names. `pending` maps to skipped. This provider creates one attempt per test; it does not reconstruct Cypress retries or upload videos/screenshots. Error text/stack is available only when supplied in the report.
 
+To publish the converted report from CI, see [Publish reports with GitHub Actions](github-actions.md).
+
 ## Troubleshooting
 
 Zero tests or names reduced to single characters indicate unnormalized nested/string-title output. A normalization error means the report needs inspection; do not bypass count/state checks. Stale extra tests usually mean an old report directory was merged. For authentication, HTTP or UI filters see [troubleshooting](../troubleshooting.md).

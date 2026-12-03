@@ -11,7 +11,7 @@ The integration package is `@vention-test-portal/test-portal-integration-cli`. I
 
 ## Conversion and submission
 
-The CLI requires an input file and a provider type. It can write CTRF to a file, print it to standard output, or send it to a webhook. The webhook URL can be supplied explicitly or through `TEST_PORTAL_URL`; `TEST_PORTAL_API_KEY` supplies the upload API key.
+See [CTRF reports in Test Portal](../integrations/ctrf.md) for the converted file structure. The CLI requires an input file and a provider type. It can write CTRF to a file, print it to standard output, or send it to a webhook. The webhook URL can be supplied explicitly or through `TEST_PORTAL_URL`; `TEST_PORTAL_API_KEY` supplies the upload API key.
 
 Setting a webhook URL enables submission even when you also request file output. Use an environment without a configured webhook when you want local conversion only.
 
