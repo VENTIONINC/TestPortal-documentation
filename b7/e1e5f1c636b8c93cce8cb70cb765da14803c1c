@@ -1,0 +1,19 @@
+docs/guides/dashboard.md
+  s_d057a446da3aad::t_0272714f06503f 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b7e1e5f1c636b8c93cce8cb70cb765da14803c1c",
+  "prompts": {},
+  "sessions": {
+    "s_d057a446da3aad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ba8-6c06-73b2-a36e-0b51bff121af",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
