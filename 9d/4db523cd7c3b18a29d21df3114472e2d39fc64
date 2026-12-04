@@ -1,0 +1,43 @@
+docs/api/authentication.md
+  s_d057a446da3aad::t_f9b8da4791e19a 37
+docs/api/index.md
+  s_d057a446da3aad::t_0281c44974b34b 16
+docs/api/report-upload.md
+  s_d057a446da3aad::t_6f81dd9089aaa8 10,60,87
+docs/cli/commands.md
+  s_d057a446da3aad::t_06b59bf2766aaa 3
+docs/cli/configuration.md
+  s_d057a446da3aad::t_fb3e44171ee917 55
+docs/cli/index.md
+  s_d057a446da3aad::t_26138c4b1a3030 20
+docs/cli/installation.md
+  s_d057a446da3aad::t_900bd96e4a16c4 10,14,23
+docs/getting-started/authentication.md
+  s_d057a446da3aad::t_8495b9d0bcdd15 33
+docs/guides/issues.md
+  s_d057a446da3aad::t_9afc54c73d3e3e 20
+docs/integrations/github-actions.md
+  s_d057a446da3aad::t_343b9721f544b0 109,123
+docs/integrations/jest.md
+  s_d057a446da3aad::t_742aac56ea19c0 12,72
+docs/mcp/getting-started.md
+  s_d057a446da3aad::t_4d3c572f063d7f 31,41
+docs/troubleshooting.md
+  s_d057a446da3aad::t_e8cab0f88b085a 18,40,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9d4db523cd7c3b18a29d21df3114472e2d39fc64",
+  "prompts": {},
+  "sessions": {
+    "s_d057a446da3aad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ba8-6c06-73b2-a36e-0b51bff121af",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
