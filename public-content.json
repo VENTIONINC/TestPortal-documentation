@@ -102,6 +102,54 @@
       "review": "approved"
     },
     {
+      "path": "docs/integrations/junit.md",
+      "slug": "/integrations/junit",
+      "review": "approved",
+      "sources": [
+        "https://github.com/VENTIONINC/TestPortal-cli/blob/6a0ed4754276334d6ced8ee54a6f9384cd4c94a7/src/providers/junit.ts"
+      ]
+    },
+    {
+      "path": "docs/integrations/vitest.md",
+      "slug": "/integrations/vitest",
+      "review": "approved",
+      "sources": [
+        "https://github.com/VENTIONINC/TestPortal-cli/blob/6a0ed4754276334d6ced8ee54a6f9384cd4c94a7/src/providers/vitest.ts"
+      ]
+    },
+    {
+      "path": "docs/integrations/nunit.md",
+      "slug": "/integrations/nunit",
+      "review": "approved",
+      "sources": [
+        "https://github.com/VENTIONINC/TestPortal-cli/blob/6a0ed4754276334d6ced8ee54a6f9384cd4c94a7/src/providers/nunit.ts"
+      ]
+    },
+    {
+      "path": "docs/integrations/mocha.md",
+      "slug": "/integrations/mocha",
+      "review": "approved",
+      "sources": [
+        "https://github.com/VENTIONINC/TestPortal-cli/blob/6a0ed4754276334d6ced8ee54a6f9384cd4c94a7/src/providers/mocha.ts"
+      ]
+    },
+    {
+      "path": "docs/integrations/pytest.md",
+      "slug": "/integrations/pytest",
+      "review": "approved",
+      "sources": [
+        "https://github.com/VENTIONINC/TestPortal-cli/blob/6a0ed4754276334d6ced8ee54a6f9384cd4c94a7/src/providers/pytest.ts"
+      ]
+    },
+    {
+      "path": "docs/integrations/testng.md",
+      "slug": "/integrations/testng",
+      "review": "approved",
+      "sources": [
+        "https://github.com/VENTIONINC/TestPortal-cli/blob/6a0ed4754276334d6ced8ee54a6f9384cd4c94a7/src/providers/testng.ts"
+      ]
+    },
+    {
       "path": "docs/integrations/github-actions.md",
       "slug": "/integrations/github-actions",
       "review": "approved"

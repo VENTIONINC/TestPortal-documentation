@@ -36,4 +36,4 @@ For example, a failed test may be associated with an infrastructure issue, while
 
 ## Check completeness
 
-Compare the report's test list with imported results after clearing filters. For Playwright, project variants and retries affect what you expect to see; for Jest/Cypress, use the normalization/count checks in their [guides](../integrations/index.md). If a result is absent, check [troubleshooting](../troubleshooting.md) before changing the report or uploading again.
+Compare the report's test list with imported results after clearing filters. Use the [guide for your framework](../integrations/index.md#guides) to check which source entries become tests in CTRF. For example, when comparing Playwright counts, account for project variants and retry attempts. If a result is absent, check [troubleshooting](../troubleshooting.md) before changing the report or uploading again.

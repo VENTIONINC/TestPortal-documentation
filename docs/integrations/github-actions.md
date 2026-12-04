@@ -103,6 +103,6 @@ The artifact step can retain source/converted reports after failed tests, conver
 
 ## Verify results
 
-Inspect the upload step's execution ID and the artifact counts, then open the same project/date in Test Portal **Results**. GitHub build metadata is detected by the CLI. For Jest/Cypress replace the producer/normalization/conversion steps using their [integration guides](index.md), and preserve equivalent failure conditions and count checks.
+Inspect the upload step's execution ID and the artifact counts, then open the same project/date in Test Portal **Results**. GitHub build metadata is detected by the CLI. For another framework, use its [integration guide](index.md) to replace the report generation, preparation, and conversion steps, and preserve equivalent failure conditions and count checks.
 
 YAML and embedded shell commands are statically checked with these docs. Actual Actions execution, package access, and live upload require your repository/instance access; see [troubleshooting](../troubleshooting.md).

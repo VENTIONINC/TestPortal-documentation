@@ -20,7 +20,7 @@ All paths below include the backend's `/api` prefix. Replace the example backend
 | `/api/v2/upload-json-report-api-key` | Raw Playwright JSON | `X-API-Key` | None; key selects project |
 | `/api/v2/upload-json-report` | Raw Playwright JSON | API JWT Bearer | `projectId` |
 
-Use **multipart/form-data**, with one JSON file in field **`report`**. The file limit is **50 MiB**. Let cURL create the multipart boundary. The raw JSON route is specifically a Playwright transform, not a general-purpose JSON importer. Jest and Cypress must be converted to CTRF first. The CLI always sends CTRF and therefore needs a CTRF endpoint.
+Use **multipart/form-data**, with one JSON file in field **`report`**. The file limit is **50 MiB**. Let cURL create the multipart boundary. The raw JSON route accepts Playwright JSON only. For any [supported framework](../integrations/index.md#guides), including Playwright, the CLI converts the source report to CTRF. Send that output to a CTRF endpoint.
 
 ## Minimal CTRF example
 
@@ -28,17 +28,33 @@ Use the [one-test CTRF example](../integrations/ctrf.md#read-a-converted-report)
 
 ## Submit and assert acceptance
 
-Run in Bash with error handling enabled, with `TEST_PORTAL_API_KEY` supplied securely:
+In the same Bash session, use the `REPORT_FILE` assignment from your framework guide. For the one-test example above, set `REPORT_FILE=report.ctrf.json`. Supply the destination [project upload key](../getting-started/authentication.md) as `TEST_PORTAL_API_KEY` and replace the example backend origin before running cURL.
 
 ```bash
 set -e
+: "${REPORT_FILE:?Set REPORT_FILE to the verified CTRF file}"
+test -r "$REPORT_FILE"
 status=$(curl --silent --show-error --fail-with-body --max-time 120 \
   --output upload-response.json --write-out '%{http_code}' \
   --header "X-API-Key: $TEST_PORTAL_API_KEY" \
-  --form 'report=@report.ctrf.json;type=application/json' \
+  --form "report=@${REPORT_FILE};type=application/json" \
   'https://portal.example.com/api/v2/upload-ctrf-report-api-key')
 test "$status" = 201
-node -e 'const r=require("./upload-response.json"); if(r.success!==true || !r.executionId) process.exit(1); console.log("Execution:",r.executionId,"Specs:",r.specsProcessed)'
+node -e '
+  const fs = require("node:fs");
+  const report = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+  const response = JSON.parse(fs.readFileSync("upload-response.json", "utf8"));
+  const expected = report.results.tests.length;
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if (response?.success !== true || typeof response.executionId !== "string" ||
+      !uuid.test(response.executionId)) {
+    throw new Error("Expected success and an execution UUID");
+  }
+  if (response.specsProcessed !== expected) {
+    throw new Error("Expected " + expected + " processed tests, received " + response.specsProcessed);
+  }
+  console.log("Execution:", response.executionId, "Specs:", expected);
+' "$REPORT_FILE"
 ```
 
 A successful import returns HTTP **201**. The following is an illustrative response, not live evidence; the UUID and count depend on the report:
@@ -51,7 +67,7 @@ A successful import returns HTTP **201**. The following is an illustrative respo
 }
 ```
 
-Additional analysis fields may be present depending on report path and instance/user configuration. Do not require them for upload acceptance. Compare `specsProcessed` with the expected submitted tests and retain the execution ID for [UI verification](../guides/test-executions.md).
+Additional analysis fields may be present depending on report path and instance/user configuration. Do not require them for upload acceptance. After the processed count matches the number of submitted tests, use the execution ID for [UI verification](../guides/test-executions.md).
 
 ## Raw Playwright JSON
 

@@ -25,17 +25,17 @@ For UI sign-in failure, use the instance's configured login flow; check approval
 
 **Likely causes:** UI origin instead of backend origin, missing `/api/v2`, wrong method or mismatched report type.
 
-**Resolution:** Use POST and the complete [upload path](api/report-upload.md). CLI output is CTRF: submit it to `/api/v2/upload-ctrf-report-api-key`. Raw Playwright JSON uses `/api/v2/upload-json-report-api-key`. Jest/Cypress source JSON is not accepted by the Playwright transform. Check proxy routing with the instance maintainer if the documented backend path returns HTML.
+**Resolution:** Use POST and the complete [upload path](api/report-upload.md). CLI output is CTRF: submit it to `/api/v2/upload-ctrf-report-api-key`. Only raw Playwright JSON goes directly to `/api/v2/upload-json-report-api-key`. For other source formats, convert the report using the [provider for your framework](integrations/index.md#guides). Check proxy routing with the instance maintainer if the documented backend path returns HTML.
 
 ## Unsupported format or invalid report
 
 **Symptom:** CLI error, HTTP 400, zero converted tests or incomplete names.
 
-**Likely causes:** HTML supplied instead of JSON, incorrect provider, incompatible producer output or malformed payload.
+**Likely causes:** An HTML report, a provider that expects a different JSON or XML format, or a malformed report.
 
-**Resolution:** Validate JSON locally and compare the source to its framework guide. The CLI can report `Unsupported provider: ...` or `Invalid <provider> format in file: ...`; the variable parts depend on your input. Required flags are `--input` and `--type`, not positional arguments.
+**Resolution:** Check that the source file matches the JSON structure or XML root in its [framework guide](integrations/index.md#guides). The CLI can report `Unsupported provider: ...` or `Invalid <provider> format in file: ...`; the variable parts depend on your input. Required flags are `--input` and `--type`, not positional arguments.
 
-Use [Jest normalization](integrations/jest.md) for the expected file-path field, and [Cypress normalization](integrations/cypress.md) to flatten suites/title arrays. Stop on a count mismatch. A zero exit does not establish complete conversion; inspect `results.tests` against the source.
+Some JSON reporters require preparation. The [Jest guide](integrations/jest.md) supplies the expected file path, the [Cypress guide](integrations/cypress.md) flattens nested suites, and the [Mocha guide](integrations/mocha.md) preserves outcome flags. Stop on a count mismatch. A zero exit does not establish complete conversion; inspect `results.tests` against the source.
 
 For CTRF uploads, missing `results` or `tests` produces the verified suffixes listed in [REST errors](api/report-upload.md#errors-and-retries). Upload a JSON file with multipart field `report`, not a bare JSON request body. The file limit is 50 MiB; proxies can set smaller limits.
 
@@ -77,7 +77,7 @@ Before retrying, check whether the original execution was imported: a lost/timed
 2. Select the project encoded by the upload key, or the JWT upload's `projectId`.
 3. Open **Results**, include the report's date and select the relevant day. The synthetic tutorial sample is dated 20 October 2026.
 4. Clear status/review/issue/tag/spec/type filters, then locate the known file/test name.
-5. Compare source counts with converted `results.tests`, especially for Jest/Cypress. Check the submitted file is from the current run.
+5. Compare the number of tests in the source report with the length of the converted `results.tests` array. Check the submitted file is from the current run.
 6. Reload the view after a confirmed import. If it is still absent, give the maintainer a sanitized response/execution ID and report timestamps.
 
 See [executions](guides/test-executions.md) and [results](guides/test-results.md). Missing AI suggestions or issue links do not mean the test report was lost.
