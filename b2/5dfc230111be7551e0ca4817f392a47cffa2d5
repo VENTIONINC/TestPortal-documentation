@@ -1,0 +1,89 @@
+docs/guides/test-results.md
+  s_d057a446da3aad::t_b43b75661b4753 39
+docs/getting-started/first-report.md
+  s_ee1e4e024d9337::t_85cd9098689549 69,72-86,89
+  s_d057a446da3aad::t_09c4935355986a 65
+docs/integrations/junit.md
+  s_d057a446da3aad::t_d77825c582aaef 35,37
+  s_d057a446da3aad::t_9334b1bddba7f6 1-34,36,38
+docs/integrations/jest.md
+  s_d057a446da3aad::t_599868beb3f4fa 23-24,49,66-68
+  s_ee1e4e024d9337::t_03b937f2dd0198 51,54-55,58-60,62,64
+docs/integrations/index.md
+  s_58d2c340f711e7::t_795603806be3e5 28
+  s_d057a446da3aad::t_8bf8bd8aca9d2f 3,10,14-24
+docs/api/index.md
+  s_d057a446da3aad::t_9cc35f217bcd52 10
+sidebars.ts
+  s_d057a446da3aad::t_d3c57335743487 44-49
+docs/integrations/nunit.md
+  s_d057a446da3aad::t_e9c3b9b70cea61 1-35,37,39
+  s_d057a446da3aad::t_15895b72c948ed 36,38
+docs/getting-started/index.md
+  s_d057a446da3aad::t_9169fd09d2eb4a 28
+  s_58d2c340f711e7::t_754d385ff2a04d 30
+docs/integrations/github-actions.md
+  s_d057a446da3aad::t_7b904c3e211922 121
+  s_ee1e4e024d9337::t_14315e7f3945bb 81,84-98,115
+  s_d057a446da3aad::t_e7dd294acb7e1a 77
+docs/integrations/mocha.md
+  s_d057a446da3aad::t_6ff9adfff194fe 60,62
+  s_d057a446da3aad::t_50a5d6c9abf842 1-59,61,63
+docs/integrations/vitest.md
+  s_d057a446da3aad::t_a921dacdd2de14 36,38
+  s_d057a446da3aad::t_28654c1f294cd7 1-35,37,39
+docs/api/report-upload.md
+  s_ee1e4e024d9337::t_e0d83ef90f8d45 31,35-36,40,43-57,70
+  s_d057a446da3aad::t_7c7557fa9a4c94 23
+docs/integrations/cypress.md
+  s_58d2c340f711e7::t_b724bb2800afd7 87
+  s_ee1e4e024d9337::t_86715bb1e915a1 16,34-35,72,74,77-78,81-83,85
+  s_d057a446da3aad::t_beb67c3d31b573 89-91
+docs/troubleshooting.md
+  s_d057a446da3aad::t_a178d46607da2b 28,34,36,38,80
+docs/integrations/playwright.md
+  s_ee1e4e024d9337::t_3537d318aba6a6 25,27,30-31,34,36,38-40
+  s_d057a446da3aad::t_5c41322119a3da 41-44
+docs/cli/commands.md
+  s_d057a446da3aad::t_9e172180174a65 39
+docs/integrations/testng.md
+  s_d057a446da3aad::t_aba1e9148226bd 1-42,44,46
+  s_d057a446da3aad::t_012c085b09a4df 43,45
+docs/integrations/pytest.md
+  s_d057a446da3aad::t_a4a67510c30972 37,39
+  s_d057a446da3aad::t_d6aee31fb2de00 1-36,38,40
+public-content.json
+  s_d057a446da3aad::t_8ac7768b862c89 104-151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b25dfc230111be7551e0ca4817f392a47cffa2d5",
+  "prompts": {},
+  "sessions": {
+    "s_58d2c340f711e7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23895-da66-73a2-96cf-646587164aae",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_d057a446da3aad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ba8-6c06-73b2-a36e-0b51bff121af",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_ee1e4e024d9337": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a15846-d390-7452-a56b-4efa1d5fe159",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}
