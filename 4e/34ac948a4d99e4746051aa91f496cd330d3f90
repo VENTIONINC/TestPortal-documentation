@@ -1,0 +1,49 @@
+docs/integrations/pytest.md
+  s_d057a446da3aad::t_d6aee31fb2de00 1-32
+docs/integrations/testng.md
+  s_d057a446da3aad::t_aba1e9148226bd 1-38
+docs/api/report-upload.md
+  s_d057a446da3aad::t_7c7557fa9a4c94 23
+docs/integrations/junit.md
+  s_d057a446da3aad::t_9334b1bddba7f6 1-30
+public-content.json
+  s_d057a446da3aad::t_8ac7768b862c89 104-151
+docs/integrations/index.md
+  s_d057a446da3aad::t_8bf8bd8aca9d2f 3,10,14-24
+sidebars.ts
+  s_d057a446da3aad::t_d3c57335743487 44-49
+docs/api/index.md
+  s_d057a446da3aad::t_9cc35f217bcd52 10
+docs/integrations/vitest.md
+  s_d057a446da3aad::t_28654c1f294cd7 1-31
+docs/integrations/github-actions.md
+  s_d057a446da3aad::t_7b904c3e211922 106
+docs/integrations/nunit.md
+  s_d057a446da3aad::t_e9c3b9b70cea61 1-31
+docs/cli/commands.md
+  s_d057a446da3aad::t_9e172180174a65 39
+docs/guides/test-results.md
+  s_d057a446da3aad::t_b43b75661b4753 39
+docs/integrations/mocha.md
+  s_d057a446da3aad::t_50a5d6c9abf842 1-53
+docs/getting-started/index.md
+  s_d057a446da3aad::t_9169fd09d2eb4a 28
+docs/troubleshooting.md
+  s_d057a446da3aad::t_a178d46607da2b 28,34,36,38,80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4e34ac948a4d99e4746051aa91f496cd330d3f90",
+  "prompts": {},
+  "sessions": {
+    "s_d057a446da3aad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ba8-6c06-73b2-a36e-0b51bff121af",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
