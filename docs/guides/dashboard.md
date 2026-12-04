@@ -7,7 +7,7 @@ slug: /guides/dashboard
 
 # Review project quality on the Dashboard
 
-Use **Dashboard** before a release or during triage to see when test outcomes changed and decide which failures to investigate. Start with a project that has [uploaded test results](../getting-started/first-report.md).
+Before a release or during triage, compare test outcomes over time to see when failures increased and which ones warrant investigation. Start with a project that has [uploaded test results](../getting-started/first-report.md).
 
 ## Choose what to compare
 
