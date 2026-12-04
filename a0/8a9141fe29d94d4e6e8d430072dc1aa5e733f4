@@ -1,0 +1,129 @@
+docs/guides/scenario-automation-evidence.md
+  s_58d2c340f711e7::t_69e87edebbd64c 23
+  s_d057a446da3aad::t_19e1cb9e42f9cb 10
+docs/getting-started/authentication.md
+  s_d057a446da3aad::t_8495b9d0bcdd15 33
+docs/api/authentication.md
+  s_d057a446da3aad::t_f9b8da4791e19a 37
+  s_ee1e4e024d9337::t_65e277d1fee355 46
+docs/guides/issues.md
+  s_ee1e4e024d9337::t_9352e9b2576077 30
+  s_d057a446da3aad::t_9afc54c73d3e3e 20
+docs/cli/installation.md
+  s_ee1e4e024d9337::t_deb505d2343d8e 16,39
+  s_d057a446da3aad::t_900bd96e4a16c4 10,14,23
+docs/mcp/getting-started.md
+  s_ee1e4e024d9337::t_efd63021b6d7f2 47,63-72,90,96
+  s_d057a446da3aad::t_4d3c572f063d7f 31,35,37,41
+  s_d057a446da3aad::t_cceea088d07332 17,19
+docs/cli/configuration.md
+  s_d057a446da3aad::t_fb3e44171ee917 55
+  s_ee1e4e024d9337::t_267f2b5cb8f668 33,37,53
+docs/getting-started/first-report.md
+  s_ee1e4e024d9337::t_85cd9098689549 10,16,20,60
+docs/integrations/index.md
+  s_d057a446da3aad::t_8bf8bd8aca9d2f 10
+docs/intro.md
+  s_d057a446da3aad::t_ab34a26bf4f4d8 15
+docs/integrations/testng.md
+  s_d057a446da3aad::t_aba1e9148226bd 11
+docs/api/report-upload.md
+  s_ee1e4e024d9337::t_e0d83ef90f8d45 14,31
+  s_d057a446da3aad::t_6f81dd9089aaa8 10,60,87
+README.md
+  s_a9a0ce33eed11a::t_b300bc96d6648b 7
+docs/integrations/cypress.md
+  s_ee1e4e024d9337::t_86715bb1e915a1 12
+docs/integrations/junit.md
+  s_d057a446da3aad::t_9334b1bddba7f6 17
+docs/cli/index.md
+  s_58d2c340f711e7::t_06130c088223af 14
+  s_d057a446da3aad::t_26138c4b1a3030 20
+docs/cli/commands.md
+  s_d057a446da3aad::t_06b59bf2766aaa 3
+docs/integrations/github-actions.md
+  s_d057a446da3aad::t_343b9721f544b0 110,124
+  s_ee1e4e024d9337::t_14315e7f3945bb 10,65,68,71,116
+docs/guides/index.md
+  s_58d2c340f711e7::t_da8bdef16dc018 37
+docs/mcp/test-scenarios.md
+  s_58d2c340f711e7::t_8dcea884a8bdfd 251
+  s_d057a446da3aad::t_854bbc91db2b69 10,12,14,68
+docs/integrations/jest.md
+  s_d057a446da3aad::t_742aac56ea19c0 12,72
+  s_ee1e4e024d9337::t_03b937f2dd0198 25
+docs/mcp/tools.md
+  s_58d2c340f711e7::t_8b11e7b4f83556 143
+  s_ee1e4e024d9337::t_9a5d6b73978f52 12,20,22,50,56,105
+  s_d057a446da3aad::t_3d84ea0a1200b3 10,124
+docs/api/index.md
+  s_9fe75e6b93fed1::t_3dc63ff308372f 14
+  s_d057a446da3aad::t_0281c44974b34b 16
+docs/troubleshooting.md
+  s_d057a446da3aad::t_a178d46607da2b 38
+  s_d057a446da3aad::t_e8cab0f88b085a 18,40,64
+docs/getting-started/index.md
+  s_58d2c340f711e7::t_754d385ff2a04d 24
+CONTRIBUTING.md
+  s_d057a446da3aad::t_4da13f3668997b 13-19,41,61
+docs/guides/scenario-organization.md
+  s_d057a446da3aad::t_3b121814033117 18
+docs/guides/test-results.md
+  s_d057a446da3aad::t_32bb2bcf383364 27
+docs/guides/test-scenarios.md
+  s_d057a446da3aad::t_21a131a00cbdad 21,45
+docs/mcp/index.md
+  s_d057a446da3aad::t_b3416ab1fde6b3 22
+docs/mcp/manual-test-runs.md
+  s_d057a446da3aad::t_445e2d47115cc0 10,50,69,156,160
+docs/mcp/prompts.md
+  s_d057a446da3aad::t_c8dd1010c0b4e6 10,20,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a08a9141fe29d94d4e6e8d430072dc1aa5e733f4",
+  "prompts": {},
+  "sessions": {
+    "s_58d2c340f711e7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23895-da66-73a2-96cf-646587164aae",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_9fe75e6b93fed1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a15846-9cf4-79d2-ba28-e17283ff78e1",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    },
+    "s_a9a0ce33eed11a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a15846-ddb7-7493-acfc-a39f2cfcc7ac",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    },
+    "s_d057a446da3aad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ba8-6c06-73b2-a36e-0b51bff121af",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    },
+    "s_ee1e4e024d9337": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a15846-d390-7452-a56b-4efa1d5fe159",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}
