@@ -74,13 +74,28 @@ jobs:
         run: |
           test -n "$TEST_PORTAL_URL"
           test -n "$TEST_PORTAL_API_KEY"
+          REPORT_FILE=reports/report.ctrf.json
           status=$(curl --silent --show-error --fail-with-body --max-time 120 \
             --output upload-response.json --write-out '%{http_code}' \
             --header "X-API-Key: $TEST_PORTAL_API_KEY" \
-            --form 'report=@reports/report.ctrf.json;type=application/json' \
+            --form "report=@${REPORT_FILE};type=application/json" \
             "$TEST_PORTAL_URL")
           test "$status" = 201
-          node -e 'const r=require("./upload-response.json"); const c=require("./reports/report.ctrf.json"); if(r.success!==true || !r.executionId || r.specsProcessed!==c.results.tests.length) process.exit(1); console.log("Execution:", r.executionId)'
+          node -e '
+            const fs = require("node:fs");
+            const report = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            const response = JSON.parse(fs.readFileSync("upload-response.json", "utf8"));
+            const expected = report.results.tests.length;
+            const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+            if (response?.success !== true || typeof response.executionId !== "string" ||
+                !uuid.test(response.executionId)) {
+              throw new Error("Expected success and an execution UUID");
+            }
+            if (response.specsProcessed !== expected) {
+              throw new Error("Expected " + expected + " processed tests, received " + response.specsProcessed);
+            }
+            console.log("Execution:", response.executionId, "Specs:", expected);
+          ' "$REPORT_FILE"
       - name: Retain test reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -97,12 +112,12 @@ The example installs Chromium; configure a Chromium project or install additiona
 
 `!cancelled()` overrides the implicit success condition, so reporting can continue after failed tests. File conditions prevent uploading an absent report; they do not hide the original test failure. No `continue-on-error` is used. If setup fails before test execution there may be no report, and the job remains failed.
 
-Conversion runs with no Test Portal webhook environment, so it cannot silently submit. Keep `TEST_PORTAL_URL` out of committed `.env` files in the test project as well. cURL exits nonzero on HTTP/network failures, HTTP 201 is required, and the body is checked for acceptance and count. We do not retry upload automatically because a lost response may follow a successful import.
+Conversion runs with no Test Portal webhook environment, so it cannot silently submit. Keep `TEST_PORTAL_URL` out of committed `.env` files in the test project as well. cURL exits nonzero on HTTP/network failures, the upload step requires HTTP 201, `success: true`, an execution UUID and a `specsProcessed` count equal to the number of submitted tests. We do not retry upload automatically because a lost response may follow a successful import.
 
 The artifact step can retain source/converted reports after failed tests, conversion or upload. It intentionally excludes the HTTP response and registry configuration. Secrets never appear as literal workflow values.
 
 ## Verify results
 
-Inspect the upload step's execution ID and the artifact counts, then open the same project/date in Test Portal **Results**. GitHub build metadata is detected by the CLI. For Jest/Cypress replace the producer/normalization/conversion steps using their [integration guides](index.md), and preserve equivalent failure conditions and count checks.
+Inspect the upload step's execution ID and the artifact counts, then open the same project/date in Test Portal **Results**. GitHub build metadata is detected by the CLI. For another framework, use its [integration guide](index.md) to replace the report generation, preparation, and conversion steps, and preserve equivalent failure conditions and count checks.
 
 YAML and embedded shell commands are statically checked with these docs. Actual Actions execution, package access, and live upload require your repository/instance access; see [troubleshooting](../troubleshooting.md).

@@ -25,6 +25,6 @@ Follow the [backend setup instructions](https://github.com/VENTIONINC/TestPortal
 
 ## Choose an integration
 
-To publish your own results, get the backend address and a [project upload key](authentication.md). [Install the CLI](../cli/installation.md) and follow the guide for [Playwright](../integrations/playwright.md), [Jest](../integrations/jest.md), or [Cypress](../integrations/cypress.md) to generate and convert the source report. If you already have CTRF, [submit it with REST](../api/report-upload.md).
+To publish your own results, get the backend address and a [project upload key](authentication.md). [Install the CLI](../cli/installation.md) and follow the [integration guide for your framework](../integrations/index.md#guides) to generate and convert the source report. If you already have CTRF, [submit it with REST](../api/report-upload.md).
 
-Check for HTTP 201, `success: true`, an `executionId`, and the expected `specsProcessed` count. In **Results**, select the destination project and the report date. To repeat the upload in CI, [publish reports with GitHub Actions](../integrations/github-actions.md).
+Check for HTTP 201, `success: true`, a UUID in `executionId`, and a `specsProcessed` count matching the uploaded CTRF test count. In **Results**, select the destination project and the report date. To repeat the upload in CI, [publish reports with GitHub Actions](../integrations/github-actions.md).

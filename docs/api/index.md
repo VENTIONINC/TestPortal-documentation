@@ -7,7 +7,7 @@ sidebar_position: 1
 
 # Report Upload API
 
-Test Portal provides report-upload routes for raw JSON reports and CTRF reports. Use the endpoint that matches the payload; these formats are not interchangeable.
+Test Portal accepts CTRF from all [supported CLI providers](../integrations/index.md#guides). A separate endpoint accepts raw Playwright JSON directly.
 
 ## Upload credentials
 

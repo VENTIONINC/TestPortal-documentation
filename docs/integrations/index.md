@@ -1,32 +1,30 @@
 ---
 title: Integrations
-description: Choose a source report format for Playwright, Jest, or Cypress.
+description: Find the report format and conversion guide for each of the nine supported frameworks.
 slug: /integrations
 sidebar_position: 1
 ---
 
 # Integrations
 
-The Test Portal integration CLI includes converters for Playwright, Jest, and Cypress reports. Choose the converter that matches the report contents.
-
-| Framework | Source report |
-| --- | --- |
-| Playwright | JSON report produced by the Playwright JSON reporter |
-| Jest | Jest JSON results with the documented file-path normalization |
-| Cypress | Mochawesome JSON with the documented suite/title normalization |
-
-A filename ending in `.json` does not guarantee compatibility. Cypress console output or an arbitrary JSON report is not interchangeable with the expected Mochawesome structure.
-
-The CLI converts reports to CTRF for output and upload. See the [CLI overview](../cli/index.md) and [API overview](../api/index.md) before choosing your submission method.
+Choose the guide that matches the framework and report your test runner produces. Each guide covers report generation, conversion to CTRF, and submission to a Test Portal project.
 
 ## Framework reports {/*#guides*/}
 
-- [Playwright](playwright.md)
-- [Jest](jest.md)
-- [Cypress](cypress.md)
+| Framework | CLI provider | Source report |
+| --- | --- | --- |
+| [Playwright](playwright.md) | `playwright` | Playwright JSON reporter output |
+| [Jest](jest.md) | `jest` | Jest JSON with file-path normalization |
+| [Cypress](cypress.md) | `cypress` | Mochawesome JSON with suite and title normalization |
+| [JUnit](junit.md) | `junit` | JUnit XML |
+| [Vitest](vitest.md) | `vitest` | Vitest JSON |
+| [NUnit](nunit.md) | `nunit` | NUnit 3 result XML |
+| [Mocha](mocha.md) | `mocha` | Mocha JSON with explicit outcome flags |
+| [pytest](pytest.md) | `pytest` | pytest-json-report JSON |
+| [TestNG](testng.md) | `testng` | Native TestNG results XML |
 
 ## Publish reports
 
-[Publish reports with GitHub Actions](github-actions.md) to upload results from CI. See [CTRF reports in Test Portal](ctrf.md) for the converted format.
+After checking your converted file, [upload it with cURL and verify acceptance](../api/report-upload.md#submit-and-assert-acceptance). To automate these steps in CI, follow [Publish reports with GitHub Actions](github-actions.md). See [CTRF reports in Test Portal](ctrf.md) for the converted format.
 
 See [troubleshooting](../troubleshooting.md) for symptoms and resolutions.

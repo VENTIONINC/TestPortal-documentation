@@ -62,16 +62,31 @@ The CLI supports direct webhook submission, but its exit code alone does not pro
 ```bash
 set -e
 export TEST_PORTAL_URL='https://portal.example.com/api/v2/upload-ctrf-report-api-key'
+REPORT_FILE=report.ctrf.json
 status=$(curl --silent --show-error --fail-with-body \
   --output upload-response.json --write-out '%{http_code}' \
   --header "X-API-Key: $TEST_PORTAL_API_KEY" \
-  --form 'report=@report.ctrf.json;type=application/json' \
+  --form "report=@${REPORT_FILE};type=application/json" \
   "$TEST_PORTAL_URL")
 test "$status" = 201
-node -e 'const r=require("./upload-response.json"); if(r.success!==true || !r.executionId || r.specsProcessed!==1) process.exit(1); console.log("Execution:",r.executionId)'
+node -e '
+  const fs = require("node:fs");
+  const report = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+  const response = JSON.parse(fs.readFileSync("upload-response.json", "utf8"));
+  const expected = report.results.tests.length;
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if (response?.success !== true || typeof response.executionId !== "string" ||
+      !uuid.test(response.executionId)) {
+    throw new Error("Expected success and an execution UUID");
+  }
+  if (response.specsProcessed !== expected) {
+    throw new Error("Expected " + expected + " processed tests, received " + response.specsProcessed);
+  }
+  console.log("Execution:", response.executionId, "Specs:", expected);
+' "$REPORT_FILE"
 ```
 
-Run these commands in a shell that stops on errors (for example, enable `set -e`), and stop if cURL or either check fails. Success is HTTP **201**, `success: true`, an `executionId`, and `specsProcessed: 1`. Generated IDs vary. See [report upload](../api/report-upload.md) for the full response and error handling.
+Run these commands in a shell that stops on errors (for example, enable `set -e`), and stop if cURL or either check fails. Success is HTTP **201**, `success: true`, a UUID in `executionId`, and a `specsProcessed` count matching the single submitted test. Generated IDs vary. See [report upload](../api/report-upload.md) for the full response and error handling.
 
 ## 4. Inspect it in the UI
 
