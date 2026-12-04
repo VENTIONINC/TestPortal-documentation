@@ -14,7 +14,7 @@ In a Maven project that runs JUnit with [Surefire](https://maven.apache.org/sure
 mvn test
 ```
 
-Surefire normally writes one `TEST-*.xml` per test class under `target/surefire-reports/`. Replace the example filename below with one from the current run. Each conversion reads one file. For a single report covering multiple classes, supply a JUnit XML file with a `testsuites` root and one direct `testsuite` child per suite.
+Surefire normally writes one `TEST-*.xml` per test class under `target/surefire-reports/`. Pass a file from the current run to `--input`. Each conversion reads one file. For a single report covering multiple classes, supply a JUnit XML file with a `testsuites` root and one direct `testsuite` child per suite.
 
 ## Convert locally
 

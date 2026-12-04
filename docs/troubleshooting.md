@@ -15,7 +15,7 @@ Start by separating source report generation, local conversion, HTTP upload acce
 
 **Likely causes:** Wrong credential type, missing header, revoked key, wrong instance, or API-key/JWT endpoint mismatch.
 
-**Resolution:** Use an upload key in `X-API-Key` on an `-api-key` route. Confirm the key's project and instance in **Settings → Upload API Keys**. Exact verified errors include `Missing X-API-Key header`, `Invalid API key`, and `API key has been revoked or does not exist`. Generate a replacement when needed and update the secret. A GitHub Packages token or MCP token cannot replace an upload key. See [authentication](api/authentication.md).
+**Resolution:** Use an upload key in `X-API-Key` on an `-api-key` route. Confirm the key's project and instance in **Settings → Upload API Keys**. The API can return `Missing X-API-Key header`, `Invalid API key`, and `API key has been revoked or does not exist`. Generate a replacement when needed and update the secret. A GitHub Packages token or MCP token cannot replace an upload key. See [authentication](api/authentication.md).
 
 For UI sign-in failure, use the instance's configured login flow; check approval/account access with the maintainer rather than assuming self-signup grants access.
 
@@ -35,9 +35,9 @@ For UI sign-in failure, use the instance's configured login flow; check approval
 
 **Resolution:** Check that the source file matches the JSON structure or XML root in its [framework guide](integrations/index.md#guides). The CLI can report `Unsupported provider: ...` or `Invalid <provider> format in file: ...`; the variable parts depend on your input. Required flags are `--input` and `--type`, not positional arguments.
 
-Some JSON reporters require preparation. The [Jest guide](integrations/jest.md) supplies the expected file path, the [Cypress guide](integrations/cypress.md) flattens nested suites, and the [Mocha guide](integrations/mocha.md) preserves outcome flags. Stop on a count mismatch. A zero exit does not establish complete conversion; inspect `results.tests` against the source.
+For standard Jest, Mochawesome or Mocha JSON, run the matching normalization script before conversion. The [Jest script](integrations/jest.md#prepare-the-report) adds the expected file path, the [Cypress script](integrations/cypress.md#prepare-the-report) flattens nested Mochawesome suites, and the [Mocha script](integrations/mocha.md#prepare-the-report) sets outcome flags from the reporter’s pass, failure and pending lists. Stop on a count mismatch. A zero exit does not establish complete conversion; inspect `results.tests` against the source.
 
-For CTRF uploads, missing `results` or `tests` produces the verified suffixes listed in [REST errors](api/report-upload.md#errors-and-retries). Upload a JSON file with multipart field `report`, not a bare JSON request body. The file limit is 50 MiB; proxies can set smaller limits.
+For CTRF uploads, missing `results` or `tests` produces the error messages listed in [REST errors](api/report-upload.md#errors-and-retries). Upload a JSON file with multipart field `report`, not a bare JSON request body. The file limit is 50 MiB; proxies can set smaller limits.
 
 ## CLI configuration and output
 
@@ -61,7 +61,7 @@ For CTRF uploads, missing `results` or `tests` produces the verified suffixes li
 
 **Likely causes:** Wrong/unreachable backend address, network/proxy/certificate configuration, or processing slower than the request timeout.
 
-**Resolution:** Confirm the backend address, network access and certificate trust. CLI timeout defaults to 30000 ms per attempt; use a suitable positive `--timeout` only after checking connectivity. Default `--retries 3` means three total attempts. `--no-verify-ssl` is exposed but its behavior is not established as working in this version; fix trust configuration instead.
+**Resolution:** Confirm the backend address, network access and certificate trust. CLI timeout defaults to 30000 ms per attempt; use a suitable positive `--timeout` only after checking connectivity. Default `--retries 3` means three total attempts. For certificate errors, check the backend certificate chain and the certificates trusted by the CLI host.
 
 Before retrying, check whether the original execution was imported: a lost/timed-out response can follow a successful save. Avoid multiplying an uncertain upload. Escalate persistent server/proxy failures with a sanitized timestamp, status and execution ID if known.
 

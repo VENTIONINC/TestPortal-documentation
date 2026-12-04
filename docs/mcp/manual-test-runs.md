@@ -7,7 +7,7 @@ sidebar_position: 4
 
 # Manual test runs over MCP
 
-Discover manual-run actions with `testportal-find-action` and invoke them through `testportal-execute-action`. These actions record observations from a tester or client. Any browser or API testing runs outside Test Portal, and the observations are stored in the manual run. Check live discovery for the actions available on your server.
+Use [Manual runs in the web interface](../guides/manual-test-runs.md) on the public release. The MCP workflow below requires an instance that lists `testportal-find-action` and `testportal-execute-action` and advertises the manual-run actions. Perform the browser or API checks yourself or with your MCP client, then submit the observations through those actions. Test Portal stores them in the run.
 
 All run operations require UUIDs from the intended project. Inputs reject unknown fields. Successful results are JSON in MCP text content. A service failure sets `isError: true`; invalid protocol or schema input fails before the service runs. See [Connect an MCP client](getting-started.md) for endpoint and token setup.
 
@@ -47,7 +47,7 @@ Names are trimmed, nonblank single-line strings up to 100 characters; duplicate 
 
 When starting a run from a profile, read the profile in the project, apply any overrides in your client, and send the final environment values. The start action accepts those values directly. Use `profileId` for profile updates and deletion. Build and deployment are run-only values.
 
-In the following sequence, use the returned profile ID for update and deletion and the returned run ID for each lookup.
+Use the profile ID returned at creation to update or delete that profile. Use each run’s returned ID to look up that run.
 
 ```text
 {"name":"testportal-execute-action","arguments":{"actionId":"testportal-list-manual-run-environment-profiles","arguments":{"projectId":"11111111-1111-4111-8111-111111111111"}}}
@@ -66,7 +66,7 @@ The first run captures Firefox, Linux, a cleared device field, Staging, build 42
 
 ## Record an execution
 
-Start a run from a selected list or an existing suite. This example uses a suite, so the server determines the scenarios to copy. The returned `id` identifies the run. Within `scenarios`, use each snapshot's `id` for recording observations and results, and use the copied step's `id` for step evidence. The original catalog UUID is in `sourceScenarioId`.
+Start a run from a selected list or an existing suite. To start from a suite, pass its `suiteId`. The server copies the suite’s scenarios into the run and returns the run ID in `id`. Within `scenarios`, use each snapshot's `id` for recording observations and results, and use the copied step's `id` for step evidence. The original catalog UUID is in `sourceScenarioId`.
 
 ```json
 {
@@ -153,11 +153,11 @@ Finish explicitly when all scenarios have a result:
 
 With `requireAllMarked: true`, completion rejects the request if any scenario is still `untested`. If the tester chooses to finish with scenarios still untested, omit that field or set it to `false`. The server marks those scenarios as `skipped` and preserves the results already recorded.
 
-Completed runs can be reopened from the [web interface](../guides/manual-run-history.md#continue-a-run-or-retest). The MCP catalog exposes completion and read-back.
+To resume editing a completed run, [reopen it in the web interface](../guides/manual-run-history.md#continue-a-run-or-retest). Use the MCP actions to complete a run or retrieve its saved results.
 
 ## Inspect history and retest
 
-Use project history to find runs. This example requests completed runs in a date range:
+To find completed runs in project history, set `show` to `completed` and specify the date range and time zone.
 
 ```json
 {

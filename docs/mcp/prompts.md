@@ -7,7 +7,7 @@ sidebar_position: 4
 
 # TMS Workflow Assistant prompt
 
-The source supports `tms-workflow-assistant`, a prompt that guides scenario authoring, organization, manual runs, retests and evidence investigation. Availability depends on the deployed instance.
+Use `prompts/list` to see which prompts your server provides. The public backend includes `test-portal-report-generator`. The TMS workflow below requires a deployment that lists `tms-workflow-assistant` and a compatible client for the gallery workflow.
 
 ## Use the Prompts gallery
 
@@ -17,7 +17,7 @@ Open **Prompts** in TestPortal and select **TMS Workflow Assistant**. The builde
 - **Human guided** means a tester reports observations and outcomes to the assistant.
 - **Client executed** means the consuming AI client observes the application using its own available tools.
 
-The preview updates as you configure the prompt. You can also select **Generate Prompt**, then use **Copy to Clipboard** and paste the result into your AI client. Generation and copying only produce instructions; any execution occurs in the consuming AI client with the necessary access and authorization.
+The builder generates a preview after you supply the required parameters. You can also select **Generate Prompt**, then use **Copy to Clipboard** and paste the result into your AI client. Generation and copying only produce instructions; any execution occurs in the consuming AI client with the necessary access and authorization.
 
 ## Use an MCP client
 
@@ -29,7 +29,7 @@ Retrieve it with `prompts/get`; omit `arguments` or provide an empty object when
 {"jsonrpc":"2.0","id":2,"method":"prompts/get","params":{"name":"tms-workflow-assistant"}}
 ```
 
-All arguments are optional strings. `project_id` must be a UUID, `task` must be nonblank, and `execution_mode` must be `human_guided` or `client_executed`. Invalid supplied values are rejected. This example UUID is synthetic:
+All arguments are optional strings. `project_id` must be a UUID, `task` must be nonblank, and `execution_mode` must be `human_guided` or `client_executed`. Replace the sample UUID with your project ID before requesting the prompt.
 
 ```json
 {"jsonrpc":"2.0","id":3,"method":"prompts/get","params":{"name":"tms-workflow-assistant","arguments":{"project_id":"11111111-1111-4111-8111-111111111111","task":"Retest the failed checkout scenario","execution_mode":"human_guided"}}}

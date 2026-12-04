@@ -7,11 +7,11 @@ sidebar_position: 3
 
 # Upload reports with REST
 
-This reference selects the public report-ingestion interface used by integrations and upload-key settings. It is not a catalog of every backend route. Examples assume an accessible instance and authorized project.
+Use the Report Upload API to send test results to a project on your Test Portal instance.
 
 ## Choose the matching route
 
-All paths below include the backend's `/api` prefix. Replace the example backend origin with the address supplied by your maintainer.
+Use your backend origin and include the `/api` prefix in the upload path.
 
 | POST path | File contents | Authentication | Additional field |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Use the [one-test CTRF example](../integrations/ctrf.md#read-a-converted-report)
 
 ## Submit and assert acceptance
 
-In the same Bash session, use the `REPORT_FILE` assignment from your framework guide. For the one-test example above, set `REPORT_FILE=report.ctrf.json`. Supply the destination [project upload key](../getting-started/authentication.md) as `TEST_PORTAL_API_KEY` and replace the example backend origin before running cURL.
+In the same Bash session, use the `REPORT_FILE` assignment from your framework guide. If you saved the one-test report as `report.ctrf.json`, set `REPORT_FILE=report.ctrf.json`. Supply the destination [project upload key](../getting-started/authentication.md) as `TEST_PORTAL_API_KEY` and replace the example backend origin before running cURL.
 
 ```bash
 set -e
@@ -57,7 +57,7 @@ node -e '
 ' "$REPORT_FILE"
 ```
 
-A successful import returns HTTP **201**. The following is an illustrative response, not live evidence; the UUID and count depend on the report:
+A successful import returns HTTP **201**. For a report containing one test, the response looks like this. Each execution has its own UUID.
 
 ```json
 {
@@ -84,7 +84,7 @@ JWT alternatives use the corresponding route and `projectId` shown in [authentic
 
 ## Errors and retries
 
-| Symptom | Verified behavior and resolution |
+| Symptom | Cause or resolution |
 | --- | --- |
 | 401 | Check the key/header with [authentication](authentication.md) |
 | 400, `Only JSON files are allowed` | Supply a JSON file, with JSON MIME type/extension |

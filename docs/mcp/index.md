@@ -19,7 +19,7 @@ An upload API key is intended for report submission and does not replace an MCP 
 
 ## Available operations
 
-The current interface exposes `testportal-find-action` and `testportal-execute-action`. Discover action contracts for result analysis, issues, scenarios and manual runs on demand. Some actions modify data; review the selected contract before executing it.
+Call `tools/list` to discover the tools on your instance. The public backend exposes individual tools. On instances with `testportal-find-action` and `testportal-execute-action`, look up the action contract before invoking it.
 
 Deployed versions can differ. Use live discovery to determine what your instance supports.
 

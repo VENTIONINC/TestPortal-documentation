@@ -9,7 +9,7 @@ sidebar_position: 4
 
 ## Overview
 
-The `cypress` provider consumes a Mochawesome-shaped JSON report. In CLI 1.1.2 it reads only top-level suite tests and expects test titles as arrays. Standard nested Mochawesome output therefore needs the normalization below. Raw Cypress run objects, HTML reports and arbitrary JSON are not supported by this recipe.
+The `cypress` provider consumes a Mochawesome-shaped JSON report. In CLI 1.1.2 it reads only top-level suite tests and expects test titles as arrays. Normalize nested Mochawesome output before conversion. If you have a raw Cypress run object or an HTML report, generate Mochawesome JSON first.
 
 ## Prerequisites
 

@@ -1,6 +1,6 @@
 ---
 title: CLI command reference
-description: Use verified CLI flags, provider names, output modes and submission examples.
+description: Choose a report provider, set CLI options, and convert or submit a report.
 slug: /cli/commands
 sidebar_position: 4
 ---

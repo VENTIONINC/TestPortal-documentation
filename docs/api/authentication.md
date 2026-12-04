@@ -34,7 +34,7 @@ curl --fail-with-body --show-error \
 
 `TEST_PORTAL_ACCESS_TOKEN` and `TEST_PORTAL_PROJECT_ID` are environment variable names used by this cURL example, not additional CLI configuration options. Use an authorized project UUID.
 
-## Verified authentication failures
+## Authentication failures {/*#verified-authentication-failures*/}
 
 | Response | Meaning | Resolution |
 | --- | --- | --- |
@@ -43,4 +43,4 @@ curl --fail-with-body --show-error \
 | HTTP 401, `API key has been revoked or does not exist` | Key is no longer active | Generate a replacement and update the secret |
 | JWT route returns 401/403 | Token or account state was rejected | Sign in again or contact the instance maintainer about account access |
 
-Authentication errors have a JSON `error` field. Upload processing failures are documented in [report upload](report-upload.md). Revoke an exposed upload key in settings, then update consuming integrations. For MCP use its [dedicated token and setup](../mcp/getting-started.md).
+Authentication errors have a JSON `error` field. For upload processing failures, [check the API error message](report-upload.md#errors-and-retries). Revoke an exposed upload key in settings, then update consuming integrations. For MCP use its [dedicated token and setup](../mcp/getting-started.md).

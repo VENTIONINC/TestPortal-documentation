@@ -34,4 +34,4 @@ If the CLI finished but the import is uncertain, [verify upload acceptance](../t
 - [Run a Test Scenario manually](manual-test-runs.md) and record observations.
 - [Review manual run history](manual-run-history.md) to inspect a saved run or start a retest.
 - [Review scenario automation evidence](scenario-automation-evidence.md) to inspect results and issues for linked Specs.
-- [Use the Prompts gallery](../mcp/prompts.md#use-the-prompts-gallery) to prepare scenario or retest instructions for an AI client.
+- If your instance offers **TMS Workflow Assistant**, [use the Prompts gallery](../mcp/prompts.md#use-the-prompts-gallery) to prepare scenario or retest instructions for an AI client.

@@ -17,7 +17,7 @@ An **issue** describes a recurring failure or cause. An **assumption** proposes 
 4. Hover the category summary for linked-result category details. A **Mixed** badge describes mixed linked-result categories; it does not replace the issue's own category.
 5. Use the pencil control (**Manage issue**) to open its edit drawer. Review changes before saving.
 
-The effective list query supports issue name/category, execution type and statistics dates. Do not assume every visible spec-related filter controls this list; prefer these verified query controls. An empty list can mean no matching issues or restrictive filters, not an upload failure.
+Filter the issue list by issue name, category, execution type or statistics dates. An empty list can mean no matching issues or restrictive filters, not an upload failure.
 
 ## Associate an error with an issue
 
@@ -27,7 +27,7 @@ The effective list query supports issue name/category, execution type and statis
 4. Review a suggestion and choose **Confirm** only when it describes the failure.
 5. If there is no suitable issue, enter the category, issue name and description, then choose **Assign Issue** to create/associate it.
 
-**Categorise with AI** can draft fields when configured by the instance. Review generated wording/category before assignment. Analysis or matching can fail independently of saved test data; retry or enter reviewed details manually.
+If **Categorise with AI** is available, choose it to generate an issue draft. Review the suggested category, name and description, then choose **Assign Issue** to save the association. If analysis or matching fails, retry or enter the details yourself. The saved test result remains available.
 
 See [AI-assisted workflows](ai-assisted-workflows.md) for draft review and the controls for polishing issue text.
 

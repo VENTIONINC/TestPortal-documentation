@@ -9,7 +9,7 @@ sidebar_position: 3
 
 ## Overview
 
-Use Jest JSON with provider `jest`. CLI 1.1.2 expects `testFilePath`, while standard Jest JSON uses `name`. Normalize this field before conversion. This documented compatibility step is required for the inspected version.
+Use Jest JSON with provider `jest`. CLI 1.1.2 expects `testFilePath`, while standard Jest JSON uses `name`. Normalize this field before conversion.
 
 ## Generate the source report
 
@@ -22,7 +22,7 @@ The [Jest CLI](https://jestjs.io/docs/30.0/cli) writes JSON even when assertions
 
 ## Prepare the report
 
-Save the following as `normalize-jest.cjs`. It preserves the source and adds the fields expected by this CLI. It refuses an empty or inconsistent report rather than silently uploading fewer tests.
+Save this script as `normalize-jest.cjs`. The script writes the normalized data to a separate file and leaves the source report intact. It stops before writing the output if the source is empty or the test counts differ.
 
 ```javascript
 const fs = require('node:fs');
@@ -69,4 +69,4 @@ REPORT_FILE=reports/jest.ctrf.json
 
 ## Troubleshooting
 
-An error involving `split`/an undefined path commonly indicates missing normalization. `Invalid jest format in file` means required JSON counts or `testResults` are absent. A count mismatch requires reviewing skipped files or report-producer differences; do not ignore it or claim full import. See [troubleshooting](../troubleshooting.md).
+An error involving `split`/an undefined path commonly indicates missing normalization. `Invalid jest format in file` means required JSON counts or `testResults` are absent. If counts differ, check skipped files and the source report format before uploading. See [troubleshooting](../troubleshooting.md).

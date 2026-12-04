@@ -12,7 +12,7 @@ This open-source platform combines test management and automated test reporting.
 
 ## Core concepts
 
-Suppose checkout should show an order confirmation after payment. A tester records the steps and expected outcome in a **Test Scenario**. Running it manually saves a snapshot of those steps and the tester's observations.
+Suppose checkout should show an order confirmation after payment. A tester records the steps and expected outcome in a **Test Scenario**. When the tester starts a manual run, Test Portal saves a snapshot of the steps. The tester follows them and records observations in that run.
 
 An automated checkout test has its own **Spec**. Link the scenario to that Spec to see its **Results** and any associated **Issues** alongside the expected behavior. [Link a scenario to an automated test](guides/scenario-automation-evidence.md#link-or-unlink-a-scenario).
 

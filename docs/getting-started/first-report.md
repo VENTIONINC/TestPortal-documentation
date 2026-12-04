@@ -7,17 +7,17 @@ sidebar_position: 4
 
 # Upload your first report
 
-This tutorial uses a **synthetic one-test sample** to verify the integration path. It does not run or validate your application. Use [framework integrations](../integrations/index.md) for actual test runs.
+Upload a **synthetic one-test report** to check that results reach your project. To publish results from your application, [choose your test framework](../integrations/index.md).
 
 ## Before you start
 
 Have an existing Test Portal instance, an active account/project, a project [upload API key](authentication.md), the [CLI installed](../cli/installation.md), Node.js and cURL with `--fail-with-body` support. Know the backend origin; it can differ from the UI origin.
 
-The example domain below is a placeholder, not a default or hosted demo. Supply the real API key securely as `TEST_PORTAL_API_KEY`. Run local conversion in a directory without a `TEST_PORTAL_URL` entry in `.env`.
+Replace `https://portal.example.com` with your backend origin. Supply the real API key securely as `TEST_PORTAL_API_KEY`. Run local conversion in a directory without a `TEST_PORTAL_URL` entry in `.env`.
 
 ## 1. Save a supported source report
 
-Save this complete JSON as `report.json`. The example date is sample data; use that date when finding it in the UI.
+Save this complete JSON as `report.json`. Use the sample run date, 20 October 2026, to find the test in **Results**.
 
 ```json
 {
@@ -57,7 +57,7 @@ Expect one passed test and a CTRF `results` object. If no file appears, check th
 
 ## 3. Submit and check the response
 
-The CLI supports direct webhook submission, but its exit code alone does not prove upload success. This tutorial uses cURL to make the outcome explicit:
+Submit the converted file with cURL and check the HTTP status and JSON response. A direct CLI webhook upload can exit successfully even if the server rejects the report.
 
 ```bash
 set -e

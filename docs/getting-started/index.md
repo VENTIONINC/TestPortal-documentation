@@ -21,7 +21,7 @@ Follow the [backend setup instructions](https://github.com/VENTIONINC/TestPortal
 
 - **Review existing data.** [Open the Dashboard](../guides/dashboard.md) to compare outcomes over time, or [inspect test results](../guides/test-results.md) in the selected project, then open a failure to investigate it.
 - **Test manually.** [Create a Test Scenario](../guides/test-scenarios.md) or [run an existing scenario](../guides/manual-test-runs.md) and record your observations.
-- **Try the upload path.** [Upload your first report](first-report.md) walks through a complete one-test sample, checks the server response, and finds the test in the UI.
+- **Try the upload path.** [Upload a one-test sample](first-report.md), check the server response, and find the test in **Results**.
 
 ## Choose an integration
 

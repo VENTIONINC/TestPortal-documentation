@@ -8,7 +8,7 @@ slug: /integrations/testng
 
 ## Generate the source report
 
-Run the project’s TestNG suite with its [XML reporter](https://testng.org/logging_and_results.html) enabled. Locate `testng-results.xml` in the runner’s output directory. The command below uses `test-output/`; substitute your actual output directory if it differs.
+Run the project’s TestNG suite with its [XML reporter](https://testng.org/logging_and_results.html) enabled. Locate `testng-results.xml` in the runner’s output directory. If your runner writes to a directory other than `test-output/`, use that path when converting the XML.
 
 Open the file and check for a `testng-results` root with `suite`, `test`, `class`, and `test-method` entries. The suite definition (often `testng.xml`) configures the run. Only the generated results contain method outcomes.
 
@@ -21,8 +21,6 @@ java -cp "$TEST_CLASSPATH" org.testng.TestNG -usedefaultlisteners false \
   -reporter "org.testng.reporters.XMLReporter:timestampFormat=yyyy-MM-dd'T'HH:mm:ss.SSSXXX" \
   -d test-output testng.xml
 ```
-
-This example selects the XML reporter explicitly.
 
 ## Convert locally
 

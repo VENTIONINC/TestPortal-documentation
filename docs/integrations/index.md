@@ -7,7 +7,7 @@ sidebar_position: 1
 
 # Integrations
 
-Choose the guide that matches the framework and report your test runner produces. Each guide covers report generation, conversion to CTRF, and submission to a Test Portal project.
+Match your test runner’s output to a source format in the table. Use the corresponding CLI provider to convert the report to CTRF, check the results, and upload the file to your project.
 
 ## Framework reports {/*#guides*/}
 

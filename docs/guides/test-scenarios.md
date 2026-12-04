@@ -18,7 +18,7 @@ Use a clear **Title**. When you save a new scenario, Test Portal assigns it a ke
 - **Preconditions** and **Test data** to record setup information.
 - **Related issue URL** as a link to an issue in another tracker or system. This field is a URL, not a linked Test Portal issue or execution evidence.
 
-Optional text can be left blank. Scenario fields are saved with the form. When editing, only changed fields are submitted, so an untouched draft field is not meant to overwrite a newer saved value.
+Leave optional text fields blank if they do not apply. When you choose **Save changes**, the form sends the changed detail fields together with the complete ordered steps, suite selection and revision you started from. If a revision conflict prevents the save, the form keeps your draft so you can review it against the latest saved scenario.
 
 ## Add and maintain steps
 
@@ -42,7 +42,7 @@ This list contains scenarios linked to the result's Spec. If it is empty, see [h
 
 In the catalog, search by title or scenario key. For example, find `TMS-42` within the selected project. For API calls, use the UUID returned by the scenario listing as `scenarioId`. Use column filters to match text in a displayed column, and select a column heading to sort. The initial order is newest first. The catalog paginates results and shows server-calculated totals.
 
-An empty catalog means the selected project has no scenarios. **No scenarios match the current search** means the current search or filters found no rows; clear them to broaden the list. Folder, No folder, and suite views are described in [Organize scenarios](scenario-organization.md).
+An empty catalog means the selected project has no scenarios. **No scenarios match the current search** means the current search or filters found no rows; clear them to broaden the list. To browse by folder or suite, or find scenarios without a folder, [organize your scenario list](scenario-organization.md).
 
 ## Continue the workflow
 
