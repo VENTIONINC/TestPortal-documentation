@@ -7,17 +7,17 @@ sidebar_position: 4
 
 # Upload your first report
 
-This tutorial uses a **synthetic one-test sample** to verify the integration path. It does not run or validate your application. Use [framework integrations](../integrations/index.md) for actual test runs.
+Upload a **synthetic one-test report** to check that results reach your project. To publish results from your application, [choose your test framework](../integrations/index.md).
 
 ## Before you start
 
 Have an existing Test Portal instance, an active account/project, a project [upload API key](authentication.md), the [CLI installed](../cli/installation.md), Node.js and cURL with `--fail-with-body` support. Know the backend origin; it can differ from the UI origin.
 
-The example domain below is a placeholder, not a default or hosted demo. Supply the real API key securely as `TEST_PORTAL_API_KEY`. Run local conversion in a directory without a `TEST_PORTAL_URL` entry in `.env`.
+Replace `https://portal.example.com` with your backend origin. Supply the real API key securely as `TEST_PORTAL_API_KEY`. Run local conversion in a directory without a `TEST_PORTAL_URL` entry in `.env`.
 
 ## 1. Save a supported source report
 
-Save this complete JSON as `report.json`. The example date is sample data; use that date when finding it in the UI.
+Save this complete JSON as `report.json`. Use the sample run date, 20 October 2026, to find the test in **Results**.
 
 ```json
 {
@@ -57,21 +57,36 @@ Expect one passed test and a CTRF `results` object. If no file appears, check th
 
 ## 3. Submit and check the response
 
-The CLI supports direct webhook submission, but its exit code alone does not prove upload success. This tutorial uses cURL to make the outcome explicit:
+Submit the converted file with cURL and check the HTTP status and JSON response. A direct CLI webhook upload can exit successfully even if the server rejects the report.
 
 ```bash
 set -e
 export TEST_PORTAL_URL='https://portal.example.com/api/v2/upload-ctrf-report-api-key'
+REPORT_FILE=report.ctrf.json
 status=$(curl --silent --show-error --fail-with-body \
   --output upload-response.json --write-out '%{http_code}' \
   --header "X-API-Key: $TEST_PORTAL_API_KEY" \
-  --form 'report=@report.ctrf.json;type=application/json' \
+  --form "report=@${REPORT_FILE};type=application/json" \
   "$TEST_PORTAL_URL")
 test "$status" = 201
-node -e 'const r=require("./upload-response.json"); if(r.success!==true || !r.executionId || r.specsProcessed!==1) process.exit(1); console.log("Execution:",r.executionId)'
+node -e '
+  const fs = require("node:fs");
+  const report = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+  const response = JSON.parse(fs.readFileSync("upload-response.json", "utf8"));
+  const expected = report.results.tests.length;
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if (response?.success !== true || typeof response.executionId !== "string" ||
+      !uuid.test(response.executionId)) {
+    throw new Error("Expected success and an execution UUID");
+  }
+  if (response.specsProcessed !== expected) {
+    throw new Error("Expected " + expected + " processed tests, received " + response.specsProcessed);
+  }
+  console.log("Execution:", response.executionId, "Specs:", expected);
+' "$REPORT_FILE"
 ```
 
-Run these commands in a shell that stops on errors (for example, enable `set -e`), and stop if cURL or either check fails. Success is HTTP **201**, `success: true`, an `executionId`, and `specsProcessed: 1`. Generated IDs vary. See [report upload](../api/report-upload.md) for the full response and error handling.
+Run these commands in a shell that stops on errors (for example, enable `set -e`), and stop if cURL or either check fails. Success is HTTP **201**, `success: true`, a UUID in `executionId`, and a `specsProcessed` count matching the single submitted test. Generated IDs vary. See [report upload](../api/report-upload.md) for the full response and error handling.
 
 ## 4. Inspect it in the UI
 

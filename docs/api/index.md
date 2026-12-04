@@ -1,19 +1,19 @@
 ---
-title: API
+title: Report Upload API
 description: Understand the public report-upload interfaces and their credentials.
 slug: /api
 sidebar_position: 1
 ---
 
-# API
+# Report Upload API
 
-Test Portal provides report-upload routes for raw JSON reports and CTRF reports. Use the endpoint that matches the payload; these formats are not interchangeable.
+Test Portal accepts CTRF from all [supported CLI providers](../integrations/index.md#guides). A separate endpoint accepts raw Playwright JSON directly.
 
 ## Upload credentials
 
-API-key uploads use the `X-API-Key` header and derive the destination project from the key. JWT-authenticated uploads require the destination project as a form field.
+For API-key uploads, send the project’s upload key in the `X-API-Key` header. The API selects the destination project from the key. For JWT-authenticated uploads, include the destination project ID in the `projectId` form field.
 
-Reports are sent as a JSON file in the multipart form field named `report`. The audited upload middleware limits a file to 50 MiB.
+Attach the JSON file to the multipart form field named `report`. The maximum file size is 50 MiB.
 
 ## Choose the correct interface
 

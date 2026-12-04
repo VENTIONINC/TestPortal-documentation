@@ -4,7 +4,7 @@ English product documentation for Test Portal, built with Docusaurus, TypeScript
 
 **Website:** <https://ventioninc.github.io/TestPortal-documentation/>
 
-The guides cover onboarding, report uploads, the CLI, framework and CI integrations, public REST/MCP interfaces, and user workflows.
+Start with [Getting Started](docs/getting-started/index.md) to set up a project, or [choose your framework](docs/integrations/index.md) to upload test results.
 
 ## Run locally
 

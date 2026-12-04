@@ -30,11 +30,11 @@ unset TEST_PORTAL_URL
 test-portal-cli --input report.json --type playwright --output report.ctrf.json
 ```
 
-A `.env` file can restore the value after `unset`. For local-only work, also remove `TEST_PORTAL_URL` from that directory's `.env`, or run in a directory without it. `--stdout` and `--output` do **not** turn off an enabled webhook.
+After `unset`, the CLI still reads `TEST_PORTAL_URL` from the current directory’s `.env` file if the entry exists. Remove that entry before running the local conversion, or use a directory without it. `--stdout` and `--output` do **not** turn off an enabled webhook.
 
 ## Output selection
 
-Output is CTRF JSON. `--stdout` takes precedence over `--output`. Otherwise an explicit `--output` writes the file; without either option or a webhook, `report.json` becomes `report.unified.json`. Despite that suffix, the file contains CTRF. Parent output directories must already exist.
+Output is CTRF JSON. `--stdout` takes precedence over `--output`. Otherwise an explicit `--output` writes the file; without either option or a webhook, `report.json` becomes `report.unified.json`. Despite that suffix, the file contains CTRF. Create the parent output directory before running the CLI.
 
 With only a webhook configured, no implicit file is saved. Success/error log lines can accompany console JSON, particularly with webhooks, so prefer `--output` when another tool must parse the result.
 
@@ -50,8 +50,8 @@ GitHub Actions, GitLab CI, Jenkins and Azure CI variables can supply build/repos
 
 ## Timeout, retry and TLS settings
 
-`--timeout` defaults to **30000 milliseconds per request**. `--retries` defaults to **3 total attempts**, including the first request. `--retry-delay` defaults to **1000 milliseconds**, doubled between attempts up to a 10000 ms cap. Use positive integer values; the command parser does not validate ranges. Failed HTTP responses can be retried, so repeated submissions are possible; verify the outcome before resubmitting manually.
+`--timeout` defaults to **30000 milliseconds per request**. `--retries` defaults to **3 total attempts**, including the first request. `--retry-delay` defaults to **1000 milliseconds**, doubled between attempts up to a 10000 ms cap. Use positive integer values; the command parser does not validate ranges. The CLI can retry a failed webhook request. Check whether Test Portal already imported the execution before submitting the report again.
 
-SSL certificate verification defaults to enabled (`--verify-ssl`). `--no-verify-ssl` is exposed, but its Axios agent configuration is not established as working in this version. Fix the certificate/trust configuration with your instance maintainer instead of relying on that switch.
+The CLI enables certificate verification by default (`--verify-ssl`). If TLS verification fails, check the backend certificate chain and the certificates trusted by the CLI host before retrying.
 
 See [commands and exit behavior](commands.md) before using the CLI as a CI acceptance check.

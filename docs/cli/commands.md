@@ -1,6 +1,6 @@
 ---
 title: CLI command reference
-description: Use verified CLI flags, provider names, output modes and submission examples.
+description: Choose a report provider, set CLI options, and convert or submit a report.
 slug: /cli/commands
 sidebar_position: 4
 ---
@@ -36,7 +36,7 @@ There are no subcommands or positional report arguments. `--input` and `--type` 
 
 ## Provider names and input boundaries
 
-The registry contains `playwright`, `jest`, `cypress`, `junit`, `vitest`, `nunit`, `mocha`, `pytest` and `testng`. These guides verify [Playwright](../integrations/playwright.md), [Jest](../integrations/jest.md) and [Cypress](../integrations/cypress.md). A provider name describes its expected source format; arbitrary JSON or a framework's HTML report is not interchangeable with it. Standard Jest/Mochawesome JSON needs the normalization described in those guides for this CLI version.
+The registry contains `playwright`, `jest`, `cypress`, `junit`, `vitest`, `nunit`, `mocha`, `pytest` and `testng`. See [Framework reports](../integrations/index.md#guides) for the source format, any required normalization, and a conversion example for each provider.
 
 ## Local conversion
 

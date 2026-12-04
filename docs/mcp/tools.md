@@ -1,15 +1,15 @@
 ---
-title: MCP tool reference
+title: MCP tools and action discovery
 description: Use the selected registered Test Portal tools and understand inputs and side effects.
 slug: /mcp/tools
 sidebar_position: 3
 ---
 
-# MCP tool reference
+# MCP tools and action discovery
 
-The current authenticated integration exposes two public tools: `testportal-find-action` discovers contracts and `testportal-execute-action` invokes one action. The tables below list canonical action IDs, not public tool names. Confirm the live `tools/list` result after [connecting](getting-started.md); source support does not establish the deployed version.
+After [connecting](getting-started.md), call `tools/list`. The public backend exposes individual tools such as `check-status` and `get-results`. Call them by their listed names and schemas. The action IDs and examples below apply to instances that advertise `testportal-find-action` and `testportal-execute-action`.
 
-Use UUIDs from the intended project. Examples below contain synthetic UUID placeholders and must be replaced. Read-only queries are a useful starting point before enabling any operation that writes data.
+Replace the sample UUIDs with IDs from the intended project. Read-only queries are a useful starting point before enabling any operation that writes data.
 
 For guided TMS workflows, see the [TMS workflow prompt](prompts.md).
 
@@ -17,15 +17,15 @@ Call discovery with `{}` for an overview, with `{"query":"manual step outcome","
 
 ## Migrate existing clients
 
-This is an immediate breaking change: direct calls to former prefixed and unprefixed tools fail without aliases. Call `testportal-execute-action` with `{"actionId":"testportal-check-status","arguments":{}}`, for example, and use discovery to retrieve action contracts. Update saved calls and reconnect after deployment. Restart the server at cutover so existing in-memory sessions cannot retain the old tool surface; clients must reconnect again after rollback.
+When moving to an instance that exposes only the discovery and execution tools, update saved direct calls to use the action interface. For example, call `testportal-execute-action` with `{"actionId":"testportal-check-status","arguments":{}}`. Reconnect after deployment and check the new catalog.
 
-Action arguments, service responses, authentication, project scoping, prompt identifiers and the endpoint remain unchanged. Discovery is marked read-only. The executor is conservatively marked potentially destructive and non-idempotent; individual action effects are metadata, not native per-action MCP annotations. Client approval behavior varies and should be checked with your client.
+Action arguments, service responses, authentication, project scoping, prompt identifiers and the endpoint remain unchanged. Discovery is marked read-only. The executor is conservatively marked potentially destructive and non-idempotent; individual action effects are metadata, not native per-action MCP annotations. Check when your MCP client asks for approval before it executes an action.
 
-## Read tools
+## Read actions {/*#read-tools*/}
 
 All listed inputs are required unless marked optional.
 
-| Tool | Inputs | Expected result |
+| Action ID | Inputs | Expected result |
 | --- | --- | --- |
 | `testportal-check-status` | `{}` | Status `ok`, timestamp and service name; not a database health probe |
 | `testportal-current-time` | `{}` | UTC ISO date and timestamp |
@@ -47,13 +47,13 @@ All listed inputs are required unless marked optional.
 
 `testportal-list-specs` is available in both core and TMS. It searches trimmed, case-insensitive literal substrings of key, title and file. Its numeric `page` and `limit` default to 1 and 30, with a maximum limit of 100. The response contains `projectId`, `specs`, `total`, `page`, `limit`, and `totalPages`. Specs contain UUID `id`, `projectId`, `key`, `title`, `file`, timestamps, normalized `tags` and `annotations`. Use `id` as `specId` for links; the project-local `key` is a separate identity. There is no new REST listing endpoint. See the [automation link workflow](test-scenarios.md#automation-links).
 
-For example, pass the following to `testportal-execute-action`:
+To find Specs matching `login`, pass these arguments to `testportal-execute-action`:
 
 ```json
 {"actionId":"testportal-list-specs","arguments":{"projectId":"11111111-1111-4111-8111-111111111111","search":"login","page":1,"limit":30}}
 ```
 
-Example MCP `tools/call` payload (the client supplies the negotiated transport/session):
+To retrieve the first ten failed results, send this MCP `tools/call` payload. The client handles the transport and session.
 
 ```json
 {
@@ -87,11 +87,11 @@ For issues, note the different pagination types:
 }
 ```
 
-## Tools that change data
+## Actions that change data {/*#tools-that-change-data*/}
 
 Run these only for intended changes in a project you are authorized to manage. Automated review can depend on instance analysis configuration. An **assumption** is a proposed association between an issue and a result error; confirming an association is distinct from the test's pass/fail status.
 
-| Tool | Required inputs | Optional inputs | Effect/result |
+| Action ID | Required inputs | Optional inputs | Effect/result |
 | --- | --- | --- | --- |
 | `testportal-create-issue` | `name`, `category`, `projectId` | `description`, `portal`, `service`, `ticket` | Creates and returns an issue; same category values as above |
 | `testportal-create-assumption` | `issueId`, `resultErrorId` | `madeBy`, `isConfirmed`, `description`, `hypothesis`, `evidence` | Creates and returns an issue/error association |
@@ -102,7 +102,7 @@ Run these only for intended changes in a project you are authorized to manage. A
 
 For `testportal-update-assumption`, send `madeBy: "user"`; the service rejects other nonempty values even though the schema accepts a string. Reviewer identity comes from the authenticated MCP session. `isConfirmed` is boolean and description/hypothesis/evidence fields are strings. Do not treat rejection (`false`) as a reversible draft update.
 
-Illustrative issue-creation input for a deliberate test-project action:
+To create an issue in a test project, supply its name, category and project ID.
 
 ```json
 {
@@ -121,7 +121,7 @@ Illustrative issue-creation input for a deliberate test-project action:
 
 ## Response and error handling
 
-Results use MCP `content` text blocks containing serialized JSON. Mutation responses can prepend a success message; do not assume every text block parses directly as JSON. For example, `testportal-check-status` returns this illustrative structure with a generated timestamp:
+Results use MCP `content` text blocks containing serialized JSON. Mutation responses can prepend a success message; do not assume every text block parses directly as JSON. Read the status and generated timestamp from the `testportal-check-status` response:
 
 ```json
 {
@@ -136,8 +136,8 @@ Unknown action IDs and invalid action arguments produce `isError: true` with a J
 
 Mock tools and unregistered exports are excluded. If a name is absent from live discovery, check the deployed version with the maintainer instead of guessing a replacement endpoint. Use [UI guides](../guides/issues.md) to inspect resulting issue associations.
 
-For the nine project-scoped Test Scenario tools, see the dedicated [Test Scenario MCP reference](test-scenarios.md). Its source baseline does not guarantee that every instance has deployed those tools; check live discovery first.
+For project-scoped scenario operations, see [Test Scenario actions](test-scenarios.md). Check live discovery for the actions available on your instance.
 
-For the nine manual execution and history tools, see [Manual test runs over MCP](manual-test-runs.md). They record client-observed outcomes and require explicit completion; check live discovery before relying on deployed availability.
+For manual execution and history actions, see [Manual test runs over MCP](manual-test-runs.md). They record client-observed outcomes and require explicit completion; check live discovery before relying on deployed availability.
 
-The four shared environment-profile tools and a profile-to-run example are documented in [Manual test runs over MCP](manual-test-runs.md#manage-environment-profiles). Check live discovery for their availability.
+To reuse browser, device and environment settings across runs, [manage environment profiles over MCP](manual-test-runs.md#manage-environment-profiles). Check which profile actions your instance exposes.

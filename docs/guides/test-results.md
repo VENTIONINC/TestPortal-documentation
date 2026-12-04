@@ -24,7 +24,7 @@ Find a known test by spec name/file, then inspect its execution card. Read statu
 
 A missing diagnostic tab means that context is unavailable in the loaded data; it does not establish that the integration collected screenshots, source files or logs. The CLI's provider determines which source fields survive conversion.
 
-For the separate Test Management System evidence view, see [scenario automation evidence](scenario-automation-evidence.md). It follows linked Specs and observed Results; it is not a manual-run history.
+To look up results and observed issues for a scenario through MCP, see [scenario automation evidence](scenario-automation-evidence.md). It follows linked Specs and observed Results; it is not a manual-run history.
 
 ## Interpret status and review separately
 
@@ -36,4 +36,4 @@ For example, a failed test may be associated with an infrastructure issue, while
 
 ## Check completeness
 
-Compare the report's test list with imported results after clearing filters. For Playwright, project variants and retries affect what you expect to see; for Jest/Cypress, use the normalization/count checks in their [guides](../integrations/index.md). If a result is absent, check [troubleshooting](../troubleshooting.md) before changing the report or uploading again.
+Compare the report's test list with imported results after clearing filters. Use the [guide for your framework](../integrations/index.md#guides) to check which source entries become tests in CTRF. For example, when comparing Playwright counts, account for project variants and retry attempts. If a result is absent, check [troubleshooting](../troubleshooting.md) before changing the report or uploading again.

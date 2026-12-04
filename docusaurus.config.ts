@@ -6,7 +6,7 @@ import settings from './site-settings.json';
 const config: Config = {
   ...settings,
   title: 'Test Portal',
-  tagline: 'Unified Test Reporting and Analytics',
+  tagline: 'Test management and automated test reporting',
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
   onDuplicateRoutes: 'throw',
@@ -39,7 +39,7 @@ const config: Config = {
         {to: '/docs/guides', label: 'User Guides', position: 'left'},
         {to: '/docs/integrations', label: 'Integrations', position: 'left'},
         {to: '/docs/cli', label: 'CLI', position: 'left'},
-        {to: '/docs/api', label: 'API', position: 'left'},
+        {to: '/docs/api', label: 'Report Upload API', position: 'left'},
         {to: '/docs/mcp', label: 'MCP', position: 'left'},
         {href: 'https://github.com/VENTIONINC/TestPortal-documentation', label: 'GitHub', position: 'right'},
       ],

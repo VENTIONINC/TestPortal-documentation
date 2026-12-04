@@ -11,6 +11,10 @@ const paths = new Set(files.map(p => relative(root, p)));
 const errors = [];
 const base = new URL(settings.baseUrl, settings.url);
 const expectedHtml = new Set(['index.html', '404.html', 'search.html', ...manifest.docs.map(p => `docs${p.slug}.html`)]);
+for (const {from} of manifest.redirects ?? []) {
+  expectedHtml.add(from.slice(1) + '.html');
+  expectedHtml.add(from.slice(1) + '/index.html');
+}
 for (const path of paths) {
   if (path.endsWith('.html') && !expectedHtml.has(path)) errors.push(`Unexpected public page: ${path}`);
   if (/(?:^|\/)(?:CONTRIBUTING\.md|README\.md|public-content\.json|scripts|openspec|\.env)(?:\/|$)/i.test(path)) errors.push(`Excluded artifact: ${path}`);
@@ -22,6 +26,14 @@ for (const required of [...expectedHtml, 'sitemap.xml', '.nojekyll']) {
 if (![...paths].some(p => /search-index.*\.json$/.test(p))) errors.push('Missing local search index');
 const html = new Map();
 for (const path of paths) if (extname(path) === '.html') html.set(path, load(await readFile(resolve(root, path), 'utf8')));
+for (const {from, to} of manifest.redirects ?? []) {
+  const target = new URL(to.slice(1), base).pathname;
+  for (const suffix of ['.html', '/index.html']) {
+    const path = from.slice(1) + suffix;
+    const $ = html.get(path);
+    if (!$ || $('meta[http-equiv="refresh"]').attr('content') !== '0;url=' + target) errors.push('Wrong redirect target: ' + path);
+  }
+}
 function localTarget(url) {
   if (!url.pathname.startsWith(settings.baseUrl)) return null;
   const path = decodeURIComponent(url.pathname.slice(settings.baseUrl.length)).replace(/\/$/, '');

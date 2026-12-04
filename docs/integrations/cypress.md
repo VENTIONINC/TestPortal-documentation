@@ -9,11 +9,11 @@ sidebar_position: 4
 
 ## Overview
 
-The `cypress` provider consumes a Mochawesome-shaped JSON report. In CLI 1.1.2 it reads only top-level suite tests and expects test titles as arrays. Standard nested Mochawesome output therefore needs the normalization below. Raw Cypress run objects, HTML reports and arbitrary JSON are not supported by this recipe.
+The `cypress` provider consumes a Mochawesome-shaped JSON report. In CLI 1.1.2 it reads only top-level suite tests and expects test titles as arrays. Normalize nested Mochawesome output before conversion. If you have a raw Cypress run object or an HTML report, generate Mochawesome JSON first.
 
 ## Prerequisites
 
-Have a working Cypress project and its normal browser/application setup, [CLI 1.1.2](../cli/installation.md), an instance/project and [upload key](../getting-started/authentication.md). Install and lock compatible `mochawesome` and `mochawesome-merge` versions in the test project:
+In your Cypress project, install and lock compatible `mochawesome` and `mochawesome-merge` versions in the test project:
 
 ```bash
 npm install --save-dev mochawesome mochawesome-merge
@@ -30,6 +30,8 @@ npx mochawesome-merge 'reports/mochawesome/*.json' -o reports/cypress.json
 ```
 
 [Cypress's reporter guide](https://docs.cypress.io/app/tooling/reporters) explains per-spec reports and merging. After failing tests, run the merge step separately while preserving the test command's failing outcome. The merge command must receive only files from the current run.
+
+## Prepare the report
 
 Save this as `normalize-cypress.cjs`. It flattens every nested suite, preserves full test titles, supplies inherited file paths and checks the count before producing a separate input for the CLI:
 
@@ -67,22 +69,26 @@ fs.writeFileSync(output, JSON.stringify({...report, results: flat}, null, 2));
 node normalize-cypress.cjs reports/cypress.json reports/cypress.normalized.json
 ```
 
-## Configure Test Portal
+## Convert locally
 
-Supply `TEST_PORTAL_API_KEY` securely and the complete CTRF API-key upload URL as `TEST_PORTAL_URL`; see [configuration](../cli/configuration.md).
-
-## Convert and upload
+[Install the integration CLI](../cli/installation.md). Leave `TEST_PORTAL_URL` unset in both the shell and the CLI’s `.env` file so the command only writes the converted report.
 
 ```bash
-test-portal-cli --input reports/cypress.normalized.json --type cypress \
-  --output reports/cypress.ctrf.json --webhook "$TEST_PORTAL_URL"
+mkdir -p reports
+test-portal-cli --input reports/cypress.normalized.json --type cypress --output reports/cypress.ctrf.json
 ```
 
-Compare the converted `results.tests` length and names with `stats.tests` and the merged source before accepting the upload. Prefer [checked REST submission](../api/report-upload.md) in scripts, since CLI webhook failures can still exit 0.
+## Verify the converted report
 
-## Verify the results
+Compare the length of `results.tests` with `stats.tests` in the merged Mochawesome report. Check spec files and full test names, including those from nested suites. Cypress `pending` becomes skipped. The provider creates one attempt per test. Error text and stacks depend on the source report, and the converted file excludes videos and screenshots.
 
-In **Results**, choose the key's project/date and inspect your spec files and full test names. `pending` maps to skipped. This provider creates one attempt per test; it does not reconstruct Cypress retries or upload videos/screenshots. Error text/stack is available only when supplied in the report.
+## Upload the verified report
+
+From the same directory, set the file path for the [checked cURL upload](../api/report-upload.md#submit-and-assert-acceptance):
+
+```bash
+REPORT_FILE=reports/cypress.ctrf.json
+```
 
 ## Troubleshooting
 

@@ -30,6 +30,6 @@ These credentials are distinct. An upload key cannot authenticate MCP or sign yo
 
 A key identifies its project; API-key uploads do not need a separate `projectId`. Deleting a key from this settings screen revokes it. Update CI secrets when replacing a key.
 
-For direct JWT requests and verified authentication errors, see [API authentication](../api/authentication.md). To connect an assistant, generate a separate token using [MCP setup](../mcp/getting-started.md).
+For direct JWT requests and authentication errors, see [API authentication](../api/authentication.md). To connect an assistant, generate a separate token using [MCP setup](../mcp/getting-started.md).
 
 Continue with [CLI installation](../cli/installation.md) and [your first report](first-report.md).

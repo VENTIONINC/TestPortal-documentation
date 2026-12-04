@@ -7,13 +7,13 @@ sidebar_position: 4
 
 # Manual test runs over MCP
 
-Discover manual-run actions with `testportal-find-action` and invoke them through `testportal-execute-action`. These actions record observations from a tester or client. Any browser or API testing runs outside Test Portal, and the observations are stored in the manual run. Check live discovery for the actions available on your server.
+Use [Manual runs in the web interface](../guides/manual-test-runs.md) on the public release. The MCP workflow below requires an instance that lists `testportal-find-action` and `testportal-execute-action` and advertises the manual-run actions. Perform the browser or API checks yourself or with your MCP client, then submit the observations through those actions. Test Portal stores them in the run.
 
 All run operations require UUIDs from the intended project. Inputs reject unknown fields. Successful results are JSON in MCP text content. A service failure sets `isError: true`; invalid protocol or schema input fails before the service runs. See [Connect an MCP client](getting-started.md) for endpoint and token setup.
 
-## Tool reference
+## Action reference {/*#tool-reference*/}
 
-| Tool | Required inputs | Optional inputs and response |
+| Action ID | Required inputs | Optional inputs and response |
 | --- | --- | --- |
 | `testportal-start-manual-test-run` | `projectId` and either `scenarioIds` (1–100 unique UUIDs) or `suiteId` | Optional `title`, `environmentProperties` (name/value pairs), `browser`, `operatingSystem`, `device`, `apiEnvironment`, `build`, and `deployment`. The session user starts the run. A suite can include more than 100 scenarios. Returns the run and its scenario and step snapshots. |
 | `testportal-get-manual-test-run` | `projectId`, `runId` | Returns saved run details, including environment values, scenario results, assignees, and step evidence. Each scenario snapshot includes its original `sourceScenarioId`. |
@@ -34,9 +34,9 @@ Scenario history searches saved snapshots within the selected project. A valid s
 
 ## Manage environment profiles
 
-The four profile tools use authenticated project-shared access. All IDs are UUIDs; unknown fields are rejected. Successful calls return JSON in MCP text content; service errors set `isError: true`. List requires an existing project, returns an array ordered by `createdAt DESC, id DESC`, and is not filtered by creator. Create derives `ownerId` from the session. Create and update return the persisted profile with `id`, `projectId`, `ownerId`, `name`, `browser`, `operatingSystem`, `device`, `apiEnvironment`, `createdAt`, and `updatedAt`.
+The four profile actions use authenticated project-shared access. All IDs are UUIDs; unknown fields are rejected. Successful calls return JSON in MCP text content; service errors set `isError: true`. List requires an existing project, returns an array ordered by `createdAt DESC, id DESC`, and is not filtered by creator. Create derives `ownerId` from the session. Create and update return the persisted profile with `id`, `projectId`, `ownerId`, `name`, `browser`, `operatingSystem`, `device`, `apiEnvironment`, `createdAt`, and `updatedAt`.
 
-| Tool | Input | Result |
+| Action ID | Input | Result |
 | --- | --- | --- |
 | `testportal-list-manual-run-environment-profiles` | `projectId` | Profile array, possibly empty |
 | `testportal-create-manual-run-environment-profile` | `projectId`, `name`; optional reusable fields below | Created profile |
@@ -47,7 +47,7 @@ Names are trimmed, nonblank single-line strings up to 100 characters; duplicate 
 
 When starting a run from a profile, read the profile in the project, apply any overrides in your client, and send the final environment values. The start action accepts those values directly. Use `profileId` for profile updates and deletion. Build and deployment are run-only values.
 
-In the following sequence, use the returned profile ID for update and deletion and the returned run ID for each lookup.
+Use the profile ID returned at creation to update or delete that profile. Use each run’s returned ID to look up that run.
 
 ```text
 {"name":"testportal-execute-action","arguments":{"actionId":"testportal-list-manual-run-environment-profiles","arguments":{"projectId":"11111111-1111-4111-8111-111111111111"}}}
@@ -66,7 +66,7 @@ The first run captures Firefox, Linux, a cleared device field, Staging, build 42
 
 ## Record an execution
 
-Start a run from a selected list or an existing suite. This example uses a suite, so the server determines the scenarios to copy. The returned `id` identifies the run. Within `scenarios`, use each snapshot's `id` for recording observations and results, and use the copied step's `id` for step evidence. The original catalog UUID is in `sourceScenarioId`.
+Start a run from a selected list or an existing suite. To start from a suite, pass its `suiteId`. The server copies the suite’s scenarios into the run and returns the run ID in `id`. Within `scenarios`, use each snapshot's `id` for recording observations and results, and use the copied step's `id` for step evidence. The original catalog UUID is in `sourceScenarioId`.
 
 ```json
 {
@@ -153,11 +153,11 @@ Finish explicitly when all scenarios have a result:
 
 With `requireAllMarked: true`, completion rejects the request if any scenario is still `untested`. If the tester chooses to finish with scenarios still untested, omit that field or set it to `false`. The server marks those scenarios as `skipped` and preserves the results already recorded.
 
-Completed runs can be reopened from the [web interface](../guides/manual-run-history.md#continue-a-run-or-retest). The MCP catalog exposes completion and read-back.
+To resume editing a completed run, [reopen it in the web interface](../guides/manual-run-history.md#continue-a-run-or-retest). Use the MCP actions to complete a run or retrieve its saved results.
 
 ## Inspect history and retest
 
-Use project history to find runs. This example requests completed runs in a date range:
+To find completed runs in project history, set `show` to `completed` and specify the date range and time zone.
 
 ```json
 {
@@ -188,4 +188,4 @@ Retesting starts a separate run from the scenario's current saved content. It do
 
 - [Manual test run interface](../guides/manual-test-runs.md)
 - [Manual run history](../guides/manual-run-history.md)
-- [Test Scenario MCP tools](test-scenarios.md)
+- [Test Scenario actions](test-scenarios.md)

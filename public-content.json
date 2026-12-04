@@ -72,8 +72,8 @@
       "review": "approved"
     },
     {
-      "path": "docs/getting-started/quickstart.md",
-      "slug": "/getting-started/quickstart",
+      "path": "docs/guides/dashboard.md",
+      "slug": "/guides/dashboard",
       "review": "approved"
     },
     {
@@ -84,17 +84,7 @@
     {
       "path": "docs/guides/ai-assisted-workflows.md",
       "slug": "/guides/ai-assisted-workflows",
-      "review": "approved",
-      "sources": [
-        "https://github.com/VENTIONINC/TestPortal-client/blob/22802e11abb029a38dc358055532ca82cf5de2e1/src/components/results/assign-issue-modal/AssignIssueModal.tsx",
-        "https://github.com/VENTIONINC/TestPortal-client/blob/22802e11abb029a38dc358055532ca82cf5de2e1/src/components/results/assign-issue-modal/useAssignIssueModal.ts",
-        "https://github.com/VENTIONINC/TestPortal-client/blob/22802e11abb029a38dc358055532ca82cf5de2e1/src/components/drawers/edit-issue/edit-issue-drawer.tsx",
-        "https://github.com/VENTIONINC/TestPortal-client/blob/22802e11abb029a38dc358055532ca82cf5de2e1/src/components/dashboard/containers/DashboardExportSelect.tsx",
-        "https://github.com/VENTIONINC/TestPortal-backend/blob/da2b73baa138da3c7eada3550f68f8151942fff1/src/services/errorFormatterService.ts",
-        "https://github.com/VENTIONINC/TestPortal-backend/blob/da2b73baa138da3c7eada3550f68f8151942fff1/src/prompts/error-solution/v1.0.0.ts",
-        "https://github.com/VENTIONINC/TestPortal-backend/blob/da2b73baa138da3c7eada3550f68f8151942fff1/src/services/pdfBuilderService.ts",
-        "https://github.com/VENTIONINC/TestPortal-backend/blob/da2b73baa138da3c7eada3550f68f8151942fff1/docs/DEVELOPMENT_GUIDE.md"
-      ]
+      "review": "approved"
     },
     {
       "path": "docs/guides/test-executions.md",
@@ -110,6 +100,54 @@
       "path": "docs/integrations/cypress.md",
       "slug": "/integrations/cypress",
       "review": "approved"
+    },
+    {
+      "path": "docs/integrations/junit.md",
+      "slug": "/integrations/junit",
+      "review": "approved",
+      "sources": [
+        "https://github.com/VENTIONINC/TestPortal-cli/blob/6a0ed4754276334d6ced8ee54a6f9384cd4c94a7/src/providers/junit.ts"
+      ]
+    },
+    {
+      "path": "docs/integrations/vitest.md",
+      "slug": "/integrations/vitest",
+      "review": "approved",
+      "sources": [
+        "https://github.com/VENTIONINC/TestPortal-cli/blob/6a0ed4754276334d6ced8ee54a6f9384cd4c94a7/src/providers/vitest.ts"
+      ]
+    },
+    {
+      "path": "docs/integrations/nunit.md",
+      "slug": "/integrations/nunit",
+      "review": "approved",
+      "sources": [
+        "https://github.com/VENTIONINC/TestPortal-cli/blob/6a0ed4754276334d6ced8ee54a6f9384cd4c94a7/src/providers/nunit.ts"
+      ]
+    },
+    {
+      "path": "docs/integrations/mocha.md",
+      "slug": "/integrations/mocha",
+      "review": "approved",
+      "sources": [
+        "https://github.com/VENTIONINC/TestPortal-cli/blob/6a0ed4754276334d6ced8ee54a6f9384cd4c94a7/src/providers/mocha.ts"
+      ]
+    },
+    {
+      "path": "docs/integrations/pytest.md",
+      "slug": "/integrations/pytest",
+      "review": "approved",
+      "sources": [
+        "https://github.com/VENTIONINC/TestPortal-cli/blob/6a0ed4754276334d6ced8ee54a6f9384cd4c94a7/src/providers/pytest.ts"
+      ]
+    },
+    {
+      "path": "docs/integrations/testng.md",
+      "slug": "/integrations/testng",
+      "review": "approved",
+      "sources": [
+        "https://github.com/VENTIONINC/TestPortal-cli/blob/6a0ed4754276334d6ced8ee54a6f9384cd4c94a7/src/providers/testng.ts"
+      ]
     },
     {
       "path": "docs/integrations/github-actions.md",
@@ -180,6 +218,11 @@
       "path": "docs/mcp/manual-test-runs.md",
       "slug": "/mcp/manual-test-runs",
       "review": "approved"
+    },
+    {
+      "path": "docs/integrations/ctrf.md",
+      "slug": "/integrations/ctrf",
+      "review": "approved"
     }
   ],
   "siteFiles": [
@@ -188,5 +231,11 @@
     "src/components/.gitkeep",
     "static/.nojekyll",
     "static/img/.gitkeep"
+  ],
+  "redirects": [
+    {
+      "from": "/docs/getting-started/quickstart",
+      "to": "/docs/getting-started"
+    }
   ]
 }

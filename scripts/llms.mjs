@@ -27,6 +27,11 @@ export function cleanMarkdown(content, source, pages, settings) {
     if (node.type === 'mdxjsEsm') {
       edits.push({start: node.position.start.offset, end: node.position.end.offset, text: ''});
     }
+    // Docusaurus heading ID comments preserve published fragment links after renames.
+    if (node.type === 'mdxTextExpression' && /^\/\*#[a-z0-9-]+\*\/$/.test(node.value)) {
+      edits.push({start: node.position.start.offset, end: node.position.end.offset, text: ''});
+      return;
+    }
     // Components/expressions can contain rendered text in props. Fail rather than
     // silently omit it; authors must provide ordinary Markdown before publishing.
     if (/^mdx(?:Jsx|FlowExpression|TextExpression)/.test(node.type) || node.type === 'html') {
@@ -70,7 +75,7 @@ export function cleanMarkdown(content, source, pages, settings) {
 const categories = [
   ['Overview', '/intro'], ['Getting Started', '/getting-started'],
   ['User Guides', '/guides'], ['Integrations', '/integrations'],
-  ['CLI', '/cli'], ['REST API', '/api'], ['MCP', '/mcp'], ['Troubleshooting', '/troubleshooting'],
+  ['CLI', '/cli'], ['Report Upload API', '/api'], ['MCP', '/mcp'], ['Troubleshooting', '/troubleshooting'],
 ];
 
 export async function expectedExports(metadata, settings, manifest) {
@@ -93,8 +98,8 @@ export async function expectedExports(metadata, settings, manifest) {
   }
   pages.sort((a, b) => categories.findIndex(c => c[0] === a.category) - categories.findIndex(c => c[0] === b.category) || a.slug.localeCompare(b.slug, 'en'));
   const outputs = new Map();
-  let index = '# Test Portal\n\n> Unified Test Reporting and Analytics\n';
-  let full = '# Test Portal\n\n> Unified Test Reporting and Analytics\n';
+  let index = '# Test Portal\n\n> Test management and automated test reporting\n';
+  let full = '# Test Portal\n\n> Test management and automated test reporting\n';
   for (const [category] of categories) {
     index += `\n## ${category}\n\n`;
     for (const page of pages.filter(p => p.category === category)) {
@@ -105,6 +110,14 @@ export async function expectedExports(metadata, settings, manifest) {
       index += `- [${page.title.replace(/[\\[\]]/g, '\\$&')}](${new URL(page.permalink + '.md', settings.url).href}): ${page.description}\n`;
       full += `\n---\n\nSource: ${new URL(page.permalink, settings.url).href}\n\n${body}`;
     }
+  }
+  for (const {from, to} of manifest.redirects ?? []) {
+    const alias = from.slice(1) + '.md';
+    const target = to.slice(1) + '.md';
+    if (!/^docs\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.md$/.test(alias) || outputs.has(alias) || !outputs.has(target)) {
+      throw new Error('Invalid Markdown redirect in publication manifest');
+    }
+    outputs.set(alias, outputs.get(target));
   }
   outputs.set('llms.txt', index);
   outputs.set('llms-full.txt', full);

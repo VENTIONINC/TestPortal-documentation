@@ -1,21 +1,21 @@
 ---
-title: Test Scenario MCP tools
+title: Test Scenario actions
 description: Discover and call project-scoped MCP actions for Test Scenario authoring, steps and automation links.
 slug: /mcp/test-scenarios
 sidebar_position: 4
 ---
 
-# Test Scenario MCP tools
+# Test Scenario actions
 
-This reference describes scenario action IDs, including step operations and automation links. Discover their contracts on the connected instance using `testportal-find-action`. For transport and authentication setup, see [MCP getting started](getting-started.md).
+Call `tools/list` after [connecting](getting-started.md). On the public backend, call individual scenario tools such as `list-test-scenarios` or `get-test-scenario` with their listed inputs.
 
-These IDs are passed to `testportal-execute-action`; direct calls to former tool names are unsupported. See the [client migration guidance](tools.md#migrate-existing-clients).
+The action tables and examples below apply to instances that expose `testportal-find-action` and `testportal-execute-action`. Discover the action before invoking it. See [client migration guidance](tools.md#migrate-existing-clients).
 
-All IDs are UUID strings. Use the project UUID and scenario UUID for the same project. Each example below shows the `name` and `arguments` passed to MCP `tools/call`; the MCP client handles transport/session fields. UUIDs and content are synthetic.
+All IDs are UUID strings. Use the project UUID and scenario UUID for the same project. Pass `name` and `arguments` to MCP `tools/call`. Your client handles the transport and session. Replace the sample UUIDs and content with your project data.
 
-## Tool inputs
+## Action inputs {/*#tool-inputs*/}
 
-| Tool | Required inputs | Optional inputs, defaults, and effects |
+| Action ID | Required inputs | Optional inputs, defaults, and effects |
 | --- | --- | --- |
 | `testportal-create-test-scenario` | `projectId`, `title` | `folderId` UUID or null; nonblank `details`, `preconditions`, `testData`; `priority`: `low`, `medium` (default), or `high`; absolute HTTP(S) `relatedIssueUrl` or null; `steps` defaults to `[]`, each with nonblank `action` and optional nonblank `expectedResult`. The authenticated user becomes `createdById`. |
 | `testportal-list-test-scenarios` | `projectId` | `page` defaults to 1; `limit` defaults to 30, maximum 100. `folderId` is a folder UUID or `unfiled`; folder UUIDs include descendants by default, or use `includeDescendants: false` for direct assignments. `suiteId` filters by suite UUID. `search` matches title/key. `createdById` filters by one creator UUID. Alternatively, use `createdByIds` with comma-separated distinct creator UUIDs. `priority` accepts one or more comma-separated values from `low`, `medium`, and `high`. Multiple authors and priorities match any value within their respective filters. `scenarioKey`, `title`, `details`, `folder`, and `createdBy` are case-insensitive literal substring filters; blank filters are ignored. `sort` is `recently_created` (default), `recently_updated`, or `title_asc`. Alternatively use `sortField` (`scenarioKey`, `title`, `details`, `folder`, `createdBy`, `createdAt`, `updatedAt`) with `sortDirection` `asc` or `desc` (default `desc`). `sortDirection` requires `sortField`; `sort` cannot be combined with `sortField`. |
@@ -65,7 +65,7 @@ All organization actions require `projectId`. Folder and suite IDs must belong t
 
 Move, add, and remove require 1–100 distinct scenario UUIDs, and fail atomically for invalid or foreign resources. Release is a mutable current label, not a historical snapshot. Resolve the folder by its full path and use its description when helpful. Suite names can repeat. Compare each candidate’s description, purpose, release, or members and ask which suite to use if the choice is still ambiguous. Use the selected suite UUID. After a move, add, or remove, read the scenario to verify placement, membership, revision, and updater. When the response is uncertain, use the saved state to decide whether a retry is needed. Re-read a suite after a stale reorder failure and submit its complete current membership deliberately.
 
-For example, the following `tools/call` arguments move a scenario to a folder resolved from the tree:
+To move a scenario, pass the destination folder ID from the tree in the `tools/call` arguments:
 
 ```json
 {"name":"testportal-execute-action","arguments":{"actionId":"testportal-move-test-scenarios-to-folder","arguments":{"projectId":"11111111-1111-4111-8111-111111111111","scenarioIds":["22222222-2222-4222-8222-222222222222"],"folderId":"33333333-3333-4333-8333-333333333333"}}}
@@ -248,7 +248,7 @@ To reorder a suite:
 
 ## Success shapes
 
-Successful tools return MCP text content containing serialized JSON. The following abbreviated response bodies are illustrative; generated IDs, timestamps, hashes, and content vary.
+Successful actions return MCP text content containing serialized JSON. Use the returned IDs in subsequent calls. The timestamps and generated Markdown hash describe the saved scenario. The sample responses are abbreviated.
 
 `testportal-list-test-scenarios` returns summaries and pagination metadata, without steps or generated Markdown:
 
@@ -272,7 +272,7 @@ Successful tools return MCP text content containing serialized JSON. The followi
 }
 ```
 
-Create, update, and step mutation tools return the complete updated scenario, including generated Markdown metadata and ordered steps. `testportal-delete-test-scenario` instead returns a deletion confirmation:
+Create, update, and step mutation actions return the complete updated scenario, including generated Markdown metadata and ordered steps. `testportal-delete-test-scenario` instead returns a deletion confirmation:
 
 ```json
 {
@@ -309,4 +309,4 @@ Scenario and evidence reads are scoped to `projectId`; a scenario outside that p
 
 MCP authentication failures occur at the transport boundary. Input/schema or protocol errors may be returned before a handler runs. Handler failures use the tool error response convention (`isError: true` with text); exact text depends on the failure. Check protocol errors and `isError` rather than assuming every error has the same envelope or message. Success data is serialized in MCP text content; parse the text according to your client SDK.
 
-See the [general MCP tool reference](tools.md) for other registered operations and [scenario authoring](../guides/test-scenarios.md) for the web workflow.
+See the [MCP tools and action discovery](tools.md) for other registered operations and [scenario authoring](../guides/test-scenarios.md) for the web workflow.

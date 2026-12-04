@@ -9,11 +9,7 @@ sidebar_position: 3
 
 ## Overview
 
-Use Jest JSON with provider `jest`. CLI 1.1.2 expects `testFilePath`, while standard Jest JSON uses `name`. Normalize this field before conversion. This documented compatibility step is required for the inspected version.
-
-## Prerequisites
-
-Have a working Jest project, its dependencies, [CLI access](../cli/installation.md), and a Test Portal project/[upload key](../getting-started/authentication.md). Keep your Jest version's Node requirements.
+Use Jest JSON with provider `jest`. CLI 1.1.2 expects `testFilePath`, while standard Jest JSON uses `name`. Normalize this field before conversion.
 
 ## Generate the source report
 
@@ -24,7 +20,9 @@ npx jest --runInBand --json --outputFile=reports/jest.json
 
 The [Jest CLI](https://jestjs.io/docs/30.0/cli) writes JSON even when assertions fail; preserve the nonzero test outcome separately from reporting.
 
-Save the following as `normalize-jest.cjs`. It preserves the source and adds the fields expected by this CLI. It refuses an empty or inconsistent report rather than silently uploading fewer tests.
+## Prepare the report
+
+Save this script as `normalize-jest.cjs`. The script writes the normalized data to a separate file and leaves the source report intact. It stops before writing the output if the source is empty or the test counts differ.
 
 ```javascript
 const fs = require('node:fs');
@@ -48,23 +46,27 @@ fs.writeFileSync(output, JSON.stringify(report, null, 2));
 node normalize-jest.cjs reports/jest.json reports/jest.normalized.json
 ```
 
-## Configure Test Portal
+## Convert locally
 
-Set `TEST_PORTAL_API_KEY` securely and `TEST_PORTAL_URL` to the complete CTRF API-key upload URL for your backend. The key chooses the destination project; see [configuration](../cli/configuration.md).
-
-## Convert and upload
+[Install the integration CLI](../cli/installation.md). Leave `TEST_PORTAL_URL` unset in both the shell and the CLI’s `.env` file so the command only writes the converted report.
 
 ```bash
-test-portal-cli --input reports/jest.normalized.json --type jest \
-  --output reports/jest.ctrf.json --webhook "$TEST_PORTAL_URL"
+mkdir -p reports
+test-portal-cli --input reports/jest.normalized.json --type jest --output reports/jest.ctrf.json
 ```
 
-Inspect `results.tests.length` and the source count before accepting the result. For automation, separate local conversion from [checked REST upload](../api/report-upload.md); webhook errors can leave CLI exit 0.
+## Verify the converted report
 
-## Verify the results
+Compare the number of entries in `results.tests` with the source `numTotalTests`, then check file and assertion names. Passed and failed assertions retain their outcomes. Jest `pending` becomes skipped and `todo` becomes pending in CTRF. CLI 1.1.2 omits entirely skipped files, which is why the normalizer stops on a count mismatch. The converter does not reconstruct retry attempts.
 
-In the same project and report date in **Results**, find the file/spec and assertion names. Passed/failed assertions retain their statuses; Jest `pending` becomes skipped and `todo` becomes pending in CTRF. Entirely skipped files are omitted by this converter, so the normalization check deliberately stops on a count mismatch. Retries are not reconstructed as multiple attempts by this provider.
+## Upload the verified report
+
+From the same directory, set the file path for the [checked cURL upload](../api/report-upload.md#submit-and-assert-acceptance):
+
+```bash
+REPORT_FILE=reports/jest.ctrf.json
+```
 
 ## Troubleshooting
 
-An error involving `split`/an undefined path commonly indicates missing normalization. `Invalid jest format in file` means required JSON counts or `testResults` are absent. A count mismatch requires reviewing skipped files or report-producer differences; do not ignore it or claim full import. See [troubleshooting](../troubleshooting.md).
+An error involving `split`/an undefined path commonly indicates missing normalization. `Invalid jest format in file` means required JSON counts or `testResults` are absent. If counts differ, check skipped files and the source report format before uploading. See [troubleshooting](../troubleshooting.md).

@@ -18,7 +18,23 @@ export default function llmsPlugin() {
         await mkdir(dirname(destination), {recursive: true});
         await writeFile(destination, text);
       }
-      console.log(`Generated ${outputs.size - 2} approved Markdown exports and both LLM files.`);
+      // GitHub Pages serves extensionless paths from .html files. Also keep
+      // directory-style bookmarks working on hosts that append a slash.
+      for (const {from, to} of manifest.redirects ?? []) {
+        const target = new URL(siteConfig.baseUrl + to.slice(1), siteConfig.url).pathname;
+        const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Page moved</title>
+<link rel="canonical" href="${target}">
+<meta http-equiv="refresh" content="0;url=${target}">
+<script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script>
+</head><body><a href="${target}">Continue to the current page</a></body></html>
+`;
+        const oldPath = join(outDir, from.slice(1));
+        await mkdir(oldPath, {recursive: true});
+        await writeFile(oldPath + '.html', html, {flag: 'wx'});
+        await writeFile(join(oldPath, 'index.html'), html, {flag: 'wx'});
+      }
+      console.log(`Generated ${manifest.docs.length} approved Markdown exports, compatibility links and both LLM files.`);
     },
   };
 }

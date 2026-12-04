@@ -1,31 +1,30 @@
 ---
 title: Getting Started
-description: Prepare instance access, project selection, and upload credentials.
+description: Join an existing Test Portal instance or set up your own, then upload a sample report, review project quality, or run a manual test.
 slug: /getting-started
 sidebar_position: 1
 ---
 
 # Getting Started
 
-Before submitting your first report, identify the Test Portal instance your team uses and the project that should receive your test results.
+## Join an existing instance
 
-## Prepare access
+Ask your instance administrator for the UI address and sign-in instructions. Sign in and select the project you want to work with.
 
-1. Obtain your instance URL and sign-in instructions from its administrator.
-2. Sign in and select the project you want to work with.
-3. Obtain an upload API key for that project if you plan to submit reports through the CLI.
-4. Choose a supported source report format for your test framework.
+## Set up your own instance
 
-Login behavior depends on the instance configuration. A web login token, an upload API key, and an MCP token serve different purposes; use the credential required by the interface you are connecting to.
+Follow the [backend setup instructions](https://github.com/VENTIONINC/TestPortal-backend#setup-instructions) to start the API and database. Then follow the [frontend setup instructions](https://github.com/VENTIONINC/TestPortal-client#getting-started) to connect the web app to your backend. Sign in with a backend account and select a project. If this is your first project, the app opens project settings so you can create one.
+
+[Upload your first report](first-report.md) to populate the new project and verify that the sample test appears in Results.
+
+## Choose a first task
+
+- **Review existing data.** [Open the Dashboard](../guides/dashboard.md) to compare outcomes over time, or [inspect test results](../guides/test-results.md) in the selected project, then open a failure to investigate it.
+- **Test manually.** [Create a Test Scenario](../guides/test-scenarios.md) or [run an existing scenario](../guides/manual-test-runs.md) and record your observations.
+- **Try the upload path.** [Upload a one-test sample](first-report.md), check the server response, and find the test in **Results**.
 
 ## Choose an integration
 
-Read the [integration overview](../integrations/index.md) to identify the report format, then review the [CLI overview](../cli/index.md) or [API overview](../api/index.md).
+To publish your own results, get the backend address and a [project upload key](authentication.md). [Install the CLI](../cli/installation.md) and follow the [integration guide for your framework](../integrations/index.md#guides) to generate and convert the source report. If you already have CTRF, [submit it with REST](../api/report-upload.md).
 
-## Guides
-
-- [Quickstart](quickstart.md)
-- [Get access and credentials](authentication.md)
-- [Upload your first report](first-report.md)
-
-See [troubleshooting](../troubleshooting.md) for symptoms and resolutions.
+Check for HTTP 201, `success: true`, a UUID in `executionId`, and a `specsProcessed` count matching the uploaded CTRF test count. In **Results**, select the destination project and the report date. To repeat the upload in CI, [publish reports with GitHub Actions](../integrations/github-actions.md).

@@ -15,7 +15,7 @@ The catalog offers **All scenarios**, **No folder**, a project folder tree, and 
 
 Create folders from the catalog and use folder actions to rename, move, or reorder them. Moving a scenario changes its current folder assignment; it keeps the same scenario record, steps, links, and execution history. Use the bulk **Move** action to assign selected scenarios to a folder or **No folder**. It is not offered in suite context.
 
-To delete a folder, open its actions and choose **Delete folder**. The confirmation covers the selected folder and all its subfolders. For example, deleting **Payments** also deletes its **Refunds** subfolder. Scenarios from both folders move to **No folder**. Their suite memberships and run history stay available.
+To delete a folder, open its actions and choose **Delete folder**. Review the selected folder and its subfolders before confirming. Test Portal deletes the whole subtree when you confirm. For example, deleting **Payments** also deletes its **Refunds** subfolder. Test Portal moves the scenarios from both folders to **No folder**. Their suite memberships and run history stay available.
 
 Deleting a folder [through MCP](../mcp/test-scenarios.md) has the same effect on the folder tree and its scenarios.
 

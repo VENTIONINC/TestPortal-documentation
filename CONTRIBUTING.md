@@ -10,6 +10,13 @@ Verify product behavior against the current default branches of [TestPortal-clie
 
 Select public material explicitly. Do not copy whole source documentation directories. Exclude internal specifications, roadmaps, infrastructure details, security implementation details, unreleased features and unrelated development/release instructions. Sanitize examples and screenshots; never publish credentials or private instance data. Everything under `static/` is copied to the public build.
 
+## User actions and system behavior
+
+Write user actions as direct instructions. Describe system behavior as a fact, naming the component when it helps readers understand what happens automatically.
+
+- User action — “Replace the sample UUID with your project ID before requesting the prompt.” [MCP prompts](docs/mcp/prompts.md)
+- System behavior — “A successful import returns HTTP 201.” [Report Upload API](docs/api/report-upload.md)
+
 ## Add or update a page
 
 1. Add ordinary Markdown under `docs/` with `title`, `description`, a unique explicit `slug` and a descriptive H1. Draft/unlisted pages cannot be approved publication inputs.
@@ -31,7 +38,7 @@ Shell snippets are syntax-checked, not executed. JavaScript/TypeScript display e
 
 Build the CLI at the commit recorded in `scripts/cli-contract.json`, using its locked dependencies in an isolated checkout, then point `TEST_PORTAL_AUDITED_CLI` at `dist/cli.js`. Do not use an unrelated dirty feature checkout as the behavior baseline.
 
-In a separate fixture project, install `@playwright/test@1.58.2`, `jest@29.7.0`, `mocha@11.7.5` and `mochawesome@7.1.4`. Use a fresh `reports` directory. The following is a sufficient Playwright test (save under the configured test directory):
+In a separate fixture project, install `@playwright/test@1.58.2`, `jest@29.7.0`, `mocha@11.7.5` and `mochawesome@7.1.4`. Use a fresh `reports` directory. Save this two-test Playwright suite in the configured test directory:
 
 ```javascript
 const {test, expect} = require('@playwright/test');
@@ -51,7 +58,7 @@ node scripts/verify-cli-examples.mjs "$TEST_PORTAL_AUDITED_CLI" "$TEST_PORTAL_EX
 
 The script extracts the tutorial sample and exact normalizer code blocks, converts the real producer reports, checks counts/names/statuses/retries, then verifies the webhook failure caveat against a local HTTP mock. It never contacts a real instance. Normalizer regressions also run in regular CI using small synthetic inputs, including negative count/state cases.
 
-For MCP reproduction, install SDK 1.29.0 in an isolated directory, copy the page's `connect.mjs`, and configure a local authenticated Streamable HTTP mock with a registered `testportal-check-status` tool. Assert the Bearer header on initialization and subsequent requests; verify tools discovery, status content and connection close. Use a disposable Test Portal project to verify actual server behavior.
+For MCP reproduction, install SDK 1.29.0 in an isolated directory, copy the page's `connect.mjs`, and configure a local authenticated Streamable HTTP mock with a registered `check-status` tool or a `testportal-execute-action` tool that accepts the `testportal-check-status` action. Assert the Bearer header on initialization and subsequent requests; verify tools discovery, status content and connection close. Use a disposable Test Portal project to verify actual server behavior.
 
 ## Verify product workflows
 
