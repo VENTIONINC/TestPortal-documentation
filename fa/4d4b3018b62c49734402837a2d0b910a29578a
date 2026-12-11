@@ -1,0 +1,16 @@
+docs/mcp/manual-test-runs.md
+  h_a7ee58a11b75fb 20-23,27-29,34-40,48-51
+docs/mcp/test-scenarios.md
+  h_a7ee58a11b75fb 32-33,48-78,86-87,99-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fa4d4b3018b62c49734402837a2d0b910a29578a",
+  "prompts": {},
+  "humans": {
+    "h_a7ee58a11b75fb": {
+      "author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    }
+  }
+}
