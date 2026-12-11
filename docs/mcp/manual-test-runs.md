@@ -17,20 +17,37 @@ All run operations require UUIDs from the intended project. Inputs reject unknow
 | --- | --- | --- |
 | `testportal-start-manual-test-run` | `projectId` and either `scenarioIds` (1–100 unique UUIDs) or `suiteId` | Optional `title`, `environmentProperties` (name/value pairs), `browser`, `operatingSystem`, `device`, `apiEnvironment`, `build`, and `deployment`. The session user starts the run. A suite can include more than 100 scenarios. Returns the run and its scenario and step snapshots. |
 | `testportal-get-manual-test-run` | `projectId`, `runId` | Returns saved run details, including environment values, scenario results, assignees, and step evidence. Each scenario snapshot includes its original `sourceScenarioId`. |
-| `testportal-update-manual-test-run` | `projectId`, `runId`, `title`, `scenarioIds`, `environmentProperties` | Updates an active run. Send the full desired list of 1–10,000 source UUIDs and all desired environment properties, even when changing only the title. Omitting a source UUID removes its snapshot and recorded evidence from the run. |
+| `testportal-list-manual-test-run-scenarios` | `projectId`, `runId` | Paged snapshots with the bulk action filters, plus contextual `tagCounts` and whole-run `progress`. Defaults to page 1 and limit 25, with a maximum limit of 100. |
+| `testportal-update-manual-test-run` | `projectId`, `runId`, `title`, `scenarioIds`, `environmentProperties` | Updates an active run. Send the full desired list of 1–10,000 source UUIDs and all desired environment properties. Omitting a source UUID removes its snapshot. Optional `confirmResultRemoval` confirms loss of recorded results. |
+| `testportal-add-manual-test-run-scenarios` | `projectId`, `runId`, `sourceScenarioIds` | Appends distinct same-project source IDs in request order, up to 10,000 total scenarios in the run. Existing snapshots are preserved and new snapshots start as untested. |
+| `testportal-remove-manual-test-run-scenarios` | `projectId`, `runId`, `scenarioIds` | Removes 1–10,000 distinct snapshot IDs from the active run. At least one scenario must remain. Optional `confirmResultRemoval` confirms loss of recorded results. |
 | `testportal-update-manual-test-run-step` | `projectId`, `runId`, snapshot `scenarioId`, snapshot `stepId`, and at least one evidence field | Evidence fields are `comment`, `failedFlag`, `failedComment`, `blockedFlag`, and `blockedComment`. This call records what happened at the step. |
 | `testportal-update-manual-test-run-scenario-result` | `projectId`, `runId`, snapshot `scenarioId`, `result` | Results are `untested`, `passed`, `failed`, `blocked`, and `skipped`. The result is attributed to the session user. |
 | `testportal-complete-manual-test-run` | `projectId`, `runId` | Completes the run and marks remaining untested scenarios as skipped. Set optional `requireAllMarked: true` to reject completion when untested scenarios remain. |
+| `testportal-reopen-manual-test-run` | `projectId`, `runId` | Returns the run in progress with its ordered snapshots, results, assignees and evidence preserved. |
+| `testportal-delete-manual-test-run` | `projectId`, `runId` | Permanently deletes an active or completed run and its execution data. The source scenarios and suites remain. Returns `{"deleted":true}`. |
+| `testportal-update-manual-test-run-scenario-evidence` | `projectId`, `runId`, snapshot `scenarioId`, and at least one evidence field | On an active run, set `executionComment` (up to 10,000 characters) or `defectReference` (up to 2,000 characters). Null clears a field, and omission preserves it. Returns the updated run. |
 | `testportal-list-manual-test-runs` | `projectId` | Optional `search`, `show`, `period`, `timeZone`, `dateFrom`, `dateTo`, `page`, and `limit`. |
 | `testportal-list-test-scenario-manual-runs` | `projectId`, original source `scenarioId` | Same optional filters as project history. Matches saved scenario snapshots by source UUID, including after source deletion. |
 | `testportal-list-active-users` | Empty object `{}` | Returns active assignee candidates with `id`, `name`, and `email`. |
 | `testportal-reassign-manual-test-run-executor` | `projectId`, `runId`, snapshot `scenarioId`, `assigneeId` | Sets the assignee for one scenario in an active run. Use an active user UUID or `null` to clear the assignment. |
+| `testportal-reorder-manual-test-run-scenarios` | `projectId`, `runId`, `scenarioIds` | Supply every current snapshot UUID exactly once in the desired order. |
+| `testportal-bulk-update-manual-test-run-scenario-results` | `projectId`, `runId`, `result`, and one selection | Records the result for all selected snapshots. Changed results are attributed to the session user. |
+| `testportal-bulk-update-manual-test-run-scenario-assignees` | `projectId`, `runId`, `assigneeId`, and one selection | Assigns all selected snapshots to an active user. Use null to clear assignments. |
+
+Bulk actions accept either `scenarioIds` containing distinct snapshot UUIDs or a `filters` object. The selector matches across pages. Filters combine by AND, and multiple values within a filter match by OR. Use `search` for a title or source key substring, `results` for statuses, `folderPaths` for exact snapshot paths, `assigneeIds` for user UUIDs, and `tagIds` for current source tags. In `folderPaths`, null matches Unfiled. In `assigneeIds`, null matches Unassigned. An empty filters object selects the whole run. Reorder and bulk writes require an active run.
+
+Pass these filter fields directly to the list action. Tag counts ignore the active tag filter and reflect the other filters before pagination. Both run reads return current source tags with `id`, `name`, and `description`, including on completed runs. If the source was deleted, its snapshot still contains the saved result and evidence and has an empty tags array. Progress counts every snapshot in the run.
 
 History responses contain `runs`, `total`, `page`, `limit`, and `totalPages`. Runs are ordered by most recent update, with descending ID as a tie-breaker. Pagination defaults to page 1 and limit 30. The maximum page size is 100.
 
 The `show` filter selects `in_progress` (the default), `completed`, or `all`. The `period` filter defaults to `recent`. Use `any_time` to include older runs or `custom` with `dateFrom` and `dateTo` in `YYYY-MM-DD` format. Custom dates are inclusive calendar dates in the supplied IANA `timeZone`, which defaults to UTC. Use `testportal-get-manual-test-run` to read full scenario snapshots and step evidence.
 
 Scenario history searches saved snapshots within the selected project. A valid source UUID with no matching runs returns an empty page.
+
+Full updates and removals return the saved run with `removedResultCounts` for `passed`, `failed`, `blocked`, and `skipped`. Removing only untested scenarios returns zero in every bucket. If the operation would discard recorded results and `confirmResultRemoval` is missing or false, the error shows the current counts and the operation makes no changes. Review that impact before resending with `confirmResultRemoval: true`. The server recalculates the counts under the run lock and returns the actual impact. Adding and removing scenarios keeps the order and evidence of retained snapshots.
+
+Both actions return `isError: true` and a readable message when confirmation is required. Read `structuredContent.code` for `MANUAL_TEST_RUN_REMOVAL_CONFIRMATION_REQUIRED` and `structuredContent.removedResultCounts` for the current counts by status.
 
 ## Manage environment profiles
 
