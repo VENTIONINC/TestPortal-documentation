@@ -29,6 +29,8 @@ All IDs are UUID strings. Use the project UUID and scenario UUID for the same pr
 
 The server assigns a project-local `TMS-N` key on creation. Use the list action to resolve a key, then pass the returned UUID to read or modify the scenario. Create and update reject caller-supplied keys and null priority. The list response contains lightweight summaries; use `testportal-get-test-scenario` for structured detail, generated Markdown, steps, and evidence. The list action combines organization ID filters with the `folder` displayed-path text filter and all other filters before sorting and pagination. Its response contains `scenarios`, `total`, `page`, `limit`, and `totalPages`; summaries include current folder and suite metadata. Manual runs have separate actions.
 
+Catalog and suite reads include current `tags` (`id`, `name`, `description`) on each summary and a `tagCounts` map keyed by tag UUID. To read a suite table, use `testportal-list-test-suite-scenarios` with `projectId` and `suiteId`, plus the same filters and pagination as the catalog. Scenario detail returns the same tag fields. Supply comma-separated `tagIds` to match scenarios carrying any selected tag. Other active filters combine by AND. Counts reflect the scope and other filters before pagination, including tags omitted from the active tag filter.
+
 ## Automation links
 
 Discover `testportal-list-specs` or the link actions using `testportal-find-action`, for example `{"query":"scenario automation links","area":"tms"}`. Then pass these arguments to `testportal-execute-action` in order, substituting same-project UUIDs:
@@ -43,6 +45,37 @@ Discover `testportal-list-specs` or the link actions using `testportal-find-acti
 
 Use a discovered Spec's UUID `id`, not its project-local `key`. List links returns `{scenarioId, projectId, specs, total, page, limit, totalPages}`; add returns `{scenarioId, specId}`; remove returns `{projectId, scenarioId, specId, removed: true}`. Numeric pagination defaults to page 1 and limit 30, maximum 100. Duplicate additions and missing or repeated removals fail; after an uncertain write, list links before retrying. Removing a link preserves the Spec, Results, Issues, other associations and manual-run history. Inspect the scenario again to see evidence reachable through current links. Its authored `relatedIssueUrl` is separate from observed Issues and does not create Issue evidence. These actions do not execute tests.
 
+## Clone a scenario
+
+Use `testportal-clone-test-scenario` with `projectId` and the source `scenarioId`. The action returns the clone with a new scenario key and step IDs. It copies the folder, priority, ticket link, tags, suite memberships and structured scenario fields.
+
+```json
+{"name":"testportal-execute-action","arguments":{"actionId":"testportal-clone-test-scenario","arguments":{"projectId":"11111111-1111-4111-8111-111111111111","scenarioId":"22222222-2222-4222-8222-222222222222"}}}
+```
+
+## Manage project tags
+
+Every action requires `projectId`. Tag writes require an active user with scenario-write access.
+
+| Action ID | Additional inputs | Result |
+| --- | --- | --- |
+| `testportal-list-project-scenario-tags` | Optional `search` matching name or description without case sensitivity | Tags in creation order, with `id`, `name`, `description` and `usageCount`. |
+| `testportal-create-project-scenario-tag` | `name`, optional `description` | The created tag with its stable ID. A name already in use in that project is rejected regardless of case. |
+| `testportal-update-project-scenario-tag` | `tagId`, `name`, optional `description` | The saved tag. Rename preserves the ID and assignments. |
+| `testportal-preview-project-scenario-tag-deletion` | Nonempty `tagIds` | `affectedCount` counts each scenario once, and `revision` identifies the preview. |
+| `testportal-delete-project-scenario-tags` | `tagIds`, `revision`, client-generated UUID `operationId` | Confirm deletion using the preview revision. Returns the actual `affectedCount` and `operationId`. |
+| `testportal-undo-project-scenario-tag-deletion` | `operationId` | Restores the original tag IDs and assignments to surviving scenarios. The deleting actor must perform Undo. |
+
+Names and descriptions are trimmed. Names must contain 1–120 characters. Preview the intended tag IDs, review the impact, and confirm using the returned revision and a new operation UUID. If the preview is stale, review a fresh preview. Reuse the same operation UUID to retry a confirmed deletion or undo it.
+
+Scenario create and update accept optional `tags[]`. Each selector is either `{"tagId":"<project tag UUID>"}` or `{"name":"Smoke"}`. The array sets the complete assignment. An empty array clears tags, and omitting it in an update preserves them. Scenario fields and tags save together.
+
+`testportal-change-test-scenario-tags` takes `projectId`, `scenarioId`, `operation` (`set`, `add`, or `remove`) and `tags`. Set and add reuse existing names without case sensitivity and create missing names with an empty description. Remove detaches assignments and keeps the project tags. The same 120-character name limit applies, with no separate per-scenario tag cap.
+
+`testportal-list-test-scenario-tag-states` returns the selection size and each project tag's state (`none`, `some` or `all`). `testportal-bulk-add-test-scenario-tag` and `testportal-bulk-remove-test-scenario-tag` also require a `tagId`. Add assigns it to the whole selection. Remove requires the tag on every selected scenario and makes no changes if any selected scenario lacks it.
+
+Bulk tag actions accept either distinct `scenarioIds` or a `filters` object with the catalog's search, author, priority, column, folder, suite and tag filters. For catalog tag filtering, use comma-separated tag UUIDs in `tagIds`. Filters select matching scenarios across all pages, and supplying a suite ID limits the selection to its members.
+
 ## Folder and suite organization
 
 All organization actions require `projectId`. Folder and suite IDs must belong to that project. Names are trimmed and must contain 1–200 characters; folder positions are nonnegative integers. Schemas reject unknown fields.
@@ -50,8 +83,8 @@ All organization actions require `projectId`. Folder and suite IDs must belong t
 | Action ID | Additional inputs | Result and behavior |
 | --- | --- | --- |
 | `testportal-list-test-scenario-folders` | None | Complete folder tree with direct scenario counts and nullable descriptions. |
-| `testportal-create-test-scenario-folder` | `name`; optional nullable `parentId`, `position` | Created folder; null or omitted parent means root. |
-| `testportal-update-test-scenario-folder` | `folderId`; at least one of `name`, nullable `parentId`, `position` | Updated folder. Null parent moves it to root; cycles and depth greater than five levels are rejected. |
+| `testportal-create-test-scenario-folder` | `name`; optional `position`, nullable `parentId` and `description` | Creates a folder within three levels. A null or omitted parent means root (level one). |
+| `testportal-update-test-scenario-folder` | `folderId`; at least one of `name`, `position`, nullable `parentId` or `description` | A null parent moves the folder to root. A move rejects cycles and any depth beyond three levels in the moved subtree. Existing deeper folders can be edited in place. |
 | `testportal-delete-test-scenario-folder` | `folderId` | `{"deleted": true}`. Deletes the folder and its descendants. Scenarios move to Unfiled, with the session user recorded as updater. Suite memberships and run history are preserved. |
 | `testportal-move-test-scenarios-to-folder` | `scenarioIds`, `folderId` UUID or null | `{"moved": count}`. The entire batch moves atomically; null selects Unfiled. Read scenario detail to verify its folder, revision, and authenticated updater. |
 | `testportal-list-test-suites` | None | Suites with ordered members. |
@@ -63,7 +96,11 @@ All organization actions require `projectId`. Folder and suite IDs must belong t
 | `testportal-remove-test-suite-members` | `suiteId`, `scenarioIds` | Ordered members; non-members are unchanged. |
 | `testportal-reorder-test-suite-members` | `suiteId`, `scenarioIds` | `{"scenarioIds": [...]}` in the new order. Supply every current member exactly once; an empty list is valid for an empty suite. |
 
-Move, add, and remove require 1–100 distinct scenario UUIDs, and fail atomically for invalid or foreign resources. Release is a mutable current label, not a historical snapshot. Resolve the folder by its full path and use its description when helpful. Suite names can repeat. Compare each candidate’s description, purpose, release, or members and ask which suite to use if the choice is still ambiguous. Use the selected suite UUID. After a move, add, or remove, read the scenario to verify placement, membership, revision, and updater. When the response is uncertain, use the saved state to decide whether a retry is needed. Re-read a suite after a stale reorder failure and submit its complete current membership deliberately.
+Move, add, and remove accept either 1–100 distinct `scenarioIds` or `filters` matching the catalog across pages. Within `filters`, `suiteId` selects from a source suite. The top-level `suiteId` identifies the membership to update. The top-level `folderId` identifies the destination folder or Unfiled. A suite holds at most 10,000 scenarios. Writes are atomic and invalid or foreign resources reject the whole request.
+
+Release is a mutable current label, not a historical snapshot. Resolve the folder by its full path and use its description when helpful. Suite names can repeat. Compare each candidate’s description, purpose, release, or members and ask which suite to use if the choice is still ambiguous. Use the selected suite UUID. After a move, add, or remove, read the scenario to verify placement, membership, revision, and updater. When the response is uncertain, use the saved state to decide whether a retry is needed. Re-read a suite after a stale reorder failure and submit its complete current membership deliberately.
+
+Folder descriptions are trimmed. Use null or blank text to clear a description. Omitting `description` in an update preserves it.
 
 For example, the following `tools/call` arguments move a scenario to a folder resolved from the tree:
 
