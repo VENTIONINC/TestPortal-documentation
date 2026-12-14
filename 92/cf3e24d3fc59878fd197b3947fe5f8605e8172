@@ -1,0 +1,21 @@
+docs/guides/test-scenarios.md
+  s_ead04c9635f27b::t_296eb2f47a724f 23-30
+docs/mcp/test-scenarios.md
+  s_ead04c9635f27b::t_1c508cd36311eb 30-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "92cf3e24d3fc59878fd197b3947fe5f8605e8172",
+  "prompts": {},
+  "sessions": {
+    "s_ead04c9635f27b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2560b-5a5a-7d82-8a8e-63a4e0d9582d",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
