@@ -1,7 +1,7 @@
 docs/mcp/manual-test-runs.md
-  h_a7ee58a11b75fb 20-23,27-29,34-40,48-51
+  h_fb7eb706e816d1 20-23,27-29,34-40,48-51
 docs/mcp/test-scenarios.md
-  h_a7ee58a11b75fb 32-33,48-78,86-87,99-103
+  h_fb7eb706e816d1 32-33,48-78,86-87,99-103
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -9,8 +9,8 @@ docs/mcp/test-scenarios.md
   "base_commit_sha": "fa4d4b3018b62c49734402837a2d0b910a29578a",
   "prompts": {},
   "humans": {
-    "h_a7ee58a11b75fb": {
-      "author": "Ihar Mikailau <ihar.mikailau@ventionteams.com>"
+    "h_fb7eb706e816d1": {
+      "author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
     }
   }
 }
