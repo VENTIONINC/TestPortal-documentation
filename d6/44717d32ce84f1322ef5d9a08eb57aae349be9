@@ -1,0 +1,19 @@
+docs/mcp/manual-test-runs.md
+  s_634a5571171e2f::t_311e987215b80f 48-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d644717d32ce84f1322ef5d9a08eb57aae349be9",
+  "prompts": {},
+  "sessions": {
+    "s_634a5571171e2f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a274c6-243d-79e1-96e4-90e282974f8d",
+        "model": "unknown"
+      },
+      "human_author": "Aleksandr Degterov <a.degterov@ventionteams.com>"
+    }
+  }
+}
