@@ -45,6 +45,8 @@ The `show` filter selects `in_progress` (the default), `completed`, or `all`. Th
 
 Scenario history searches saved snapshots within the selected project. A valid source UUID with no matching runs returns an empty page.
 
+**Removing a snapshot permanently deletes its evidence.** This applies both when you omit a source UUID from `testportal-update-manual-test-run` and when you remove a snapshot with `testportal-remove-manual-test-run-scenarios`. If you remove only `untested` snapshots, the server skips confirmation even if they contain step comments, execution comments, or defect references. Review their evidence before submitting either request.
+
 Full updates and removals return the saved run with `removedResultCounts` for `passed`, `failed`, `blocked`, and `skipped`. Removing only untested scenarios returns zero in every bucket. If the operation would discard recorded results and `confirmResultRemoval` is missing or false, the error shows the current counts and the operation makes no changes. Review that impact before resending with `confirmResultRemoval: true`. The server recalculates the counts under the run lock and returns the actual impact. Adding and removing scenarios keeps the order and evidence of retained snapshots.
 
 Both actions return `isError: true` and a readable message when confirmation is required. Read `structuredContent.code` for `MANUAL_TEST_RUN_REMOVAL_CONFIRMATION_REQUIRED` and `structuredContent.removedResultCounts` for the current counts by status.
