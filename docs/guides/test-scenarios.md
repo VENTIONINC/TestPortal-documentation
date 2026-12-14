@@ -20,6 +20,14 @@ Use a clear **Title**. When you save a new scenario, Test Portal assigns it a ke
 
 Optional text can be left blank. Scenario fields are saved with the form. When editing, only changed fields are submitted, so an untouched draft field is not meant to overwrite a newer saved value.
 
+## Change the scenario key prefix
+
+In **Settings → Projects → Create Project**, leave **Scenario key prefix** at `TMS` or enter your own prefix. For example, enter `qa` to give the first scenario the key `QA-1`.
+
+To change the prefix later, open **More options** on the project card and choose **Edit Project**. The **Scenario key prefix** field shows the prefix saved for that project. Enter 1–5 letters from A to Z. Check the uppercase example, then select **Update Project** to save.
+
+For example, if the last issued key was `TMS-42`, entering `qa` and saving the project makes the next scenario key `QA-43`. Search for either key in the project's scenario catalog. Renaming the project or changing its prefix preserves existing keys and the source keys recorded in manual runs.
+
 ## Add and maintain steps
 
 Each step has an **Action** and an optional **Expected result**. In a new scenario, add and order steps in the form, then select **Save scenario**.
